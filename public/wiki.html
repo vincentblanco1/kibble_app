@@ -24,65 +24,68 @@
 <body class="botanical-canvas">
 
   <!-- ==================== SIDEBAR ==================== -->
-  <aside id="appSidebar" class="app-sidebar">
+  <aside id="appSidebar" class="app-sidebar" aria-label="Main menu">
     <div>
       <div class="brand-header">
         <a href="index.html" class="brand-left">
           <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="KibbleGuard Logo">
           <div class="sidebar-text">
             <h2>KibbleGuard</h2>
-            <span class="badge">SAFETY LAB</span>
           </div>
         </a>
-        <button id="sidebarToggleBtn" class="hamburger-btn" title="Toggle Sidebar">
+        <button id="sidebarToggleBtn" class="hamburger-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
           <i class="fa-solid fa-bars text-sm"></i>
         </button>
       </div>
 
       <!-- Navigation Links -->
-      <nav class="sidebar-nav">
+      <nav class="sidebar-nav" aria-label="Main">
         <a href="index.html">
           <i class="fa-solid fa-shapes"></i>
-          <span class="sidebar-text">Overview</span>
+          <span class="sidebar-text">Home</span>
         </a>
         <a href="results.html">
           <i class="fa-solid fa-camera"></i>
-          <span class="sidebar-text">Scan &amp; OCR</span>
+          <span class="sidebar-text">Check food</span>
         </a>
         <a href="history.html">
           <i class="fa-solid fa-clock-rotate-left"></i>
-          <span class="sidebar-text">Scan Logs</span>
+          <span class="sidebar-text">Scan history</span>
         </a>
         <a href="pets.html">
           <i class="fa-solid fa-paw"></i>
-          <span class="sidebar-text">Pet Profiles</span>
+          <span class="sidebar-text">My pets</span>
         </a>
-        <a href="wiki.html" class="active">
+        <a href="wiki.html" class="active" aria-current="page">
           <i class="fa-solid fa-book-medical"></i>
-          <span class="sidebar-text">Ingredient Wiki</span>
+          <span class="sidebar-text">Ingredient wiki</span>
+        </a>
+        <div class="sidebar-divider" role="separator"></div>
+        <a href="notifications.html">
+          <i class="fa-regular fa-bell"></i>
+          <span class="sidebar-text">Notifications</span>
         </a>
         <a href="settings.html">
           <i class="fa-solid fa-gear"></i>
           <span class="sidebar-text">Settings</span>
         </a>
       </nav>
-
-      <!-- Live Pixel Habitat Canvas (Pet Corner) -->
-      <div class="habitat-card">
-        <div class="habitat-header">
-          <span>LIVE PET HABITAT</span>
-          <div class="w-1.5 h-1.5 rounded-full bg-[#4caf50]"></div>
-        </div>
-        <canvas id="habitatCanvas"></canvas>
-        <div class="habitat-actions">
-          <button id="feedTreatBtn" class="btn-treat">FEED TREAT</button>
-          <button id="switchPetBtn" class="btn-switch">SWITCH PET</button>
-        </div>
-      </div>
     </div>
 
     <!-- User Profile Badge & Logout -->
     <div class="space-y-2">
+      <!-- Live Pixel Habitat Canvas (Pet Corner) -->
+      <div class="habitat-card">
+        <div class="habitat-header">
+          <span>Pet corner</span>
+          <div class="w-1.5 h-1.5 rounded-full bg-[#4caf50]"></div>
+        </div>
+        <canvas id="habitatCanvas"></canvas>
+        <div class="habitat-actions">
+          <button id="feedTreatBtn" class="btn-treat">Feed a treat</button>
+          <button id="switchPetBtn" class="btn-switch">Switch pet</button>
+        </div>
+      </div>
       <a href="profile.html" class="user-profile-badge border border-[#ebdcd0] hover:border-[#45671d] transition-all block">
         <div class="flex items-center gap-2.5">
           <div class="avatar-circle" id="sidebarAvatarCircle"></div>
@@ -94,7 +97,7 @@
         </div>
       </a>
       <button type="button" id="sidebarSignOutBtn" class="w-full py-1 text-center text-xs font-bold text-[#788673] hover:text-red-600 transition-colors flex items-center justify-center gap-1.5">
-        <i class="fa-solid fa-arrow-right-from-bracket"></i> <span class="sidebar-text">Sign Out</span>
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> <span class="sidebar-text">Sign out</span>
       </button>
     </div>
   </aside>
@@ -105,16 +108,22 @@
     <!-- Top Header Bar matching new UI -->
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6">
       <div>
-        <h1 class="text-2xl sm:text-3xl font-display font-extrabold text-[#182811]">
-          Veterinary <span class="bg-[#ffe066]/60 px-2 py-0.5 rounded-lg">ingredient wiki</span>
-        </h1>
-        <p class="text-xs font-semibold text-[#788673] mt-1">Clinical reference database for ingredient safety lookups.</p>
+        <h1 class="text-2xl sm:text-3xl font-display font-extrabold text-[#182811]">Ingredient wiki</h1>
+        <p class="text-sm text-[#788673] mt-1">Look up any ingredient to see whether it is safe for dogs and cats.</p>
+        <p class="text-sm text-[#3f4a3a] mt-2 flex flex-wrap gap-x-3">
+          <span><strong id="statTotalCount" class="font-bold text-[#182811] tabular-nums">Loading…</strong> ingredients</span>
+          <span aria-hidden="true" class="text-[#c9bfb3]">·</span>
+          <span><strong id="statHazardCount" class="font-bold text-red-700 tabular-nums">—</strong> toxic</span>
+          <span aria-hidden="true" class="text-[#c9bfb3]">·</span>
+          <span><strong id="statCautionCount" class="font-bold text-amber-700 tabular-nums">—</strong> caution</span>
+        </p>
       </div>
 
       <div class="flex items-center gap-3 self-end sm:self-auto">
         <!-- Reusable Notification Bell Dropdown -->
         <div class="relative">
-          <button type="button" id="notificationBellBtn" class="relative w-9 h-9 rounded-full bg-white border border-[#ebdcd0] hover:border-[#45671d] text-[#182811] flex items-center justify-center transition-all shadow-2xs cursor-pointer" title="Notifications &amp; Alerts">
+          <button type="button" id="notificationBellBtn" class="relative w-9 h-9 rounded-full bg-white border border-[#ebdcd0] hover:border-[#45671d] text-[#182811] flex items-center justify-center transition-all shadow-2xs cursor-pointer" title="Notifications">
+            <span class="sr-only">Notifications</span>
             <i class="fa-regular fa-bell text-sm pointer-events-none"></i>
             <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[9.5px] font-black flex items-center justify-center shadow-xs pointer-events-none">
               2
@@ -126,7 +135,7 @@
             <div class="flex items-center justify-between pb-2 border-b border-[#f5efe6]">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-[#ff9800]"></span>
-                <h3 class="font-extrabold text-xs text-[#182811] uppercase tracking-wide">Notifications &amp; Alerts</h3>
+                <h3 class="font-bold text-sm text-[#182811]">Notifications</h3>
               </div>
               <button type="button" id="markAllReadBtn" class="text-[10.5px] font-bold text-[#45671d] hover:underline cursor-pointer">
                 Mark all as read
@@ -143,47 +152,23 @@
         </div>
 
         <!-- Compare Mode Button -->
-        <button type="button" id="toggleCompareModeBtn" class="px-4 py-2.5 bg-white border border-[#ebdcd0] hover:border-[#45671d] text-[#45671d] rounded-full text-xs font-extrabold shadow-2xs flex items-center gap-1.5 transition-all cursor-pointer">
-          <i class="fa-solid fa-code-compare text-xs"></i> <span id="compareBtnLabel">Compare Mode</span>
+        <button type="button" id="toggleCompareModeBtn" class="px-4 py-2.5 bg-white border border-[#e6ddd2] hover:border-[#45671d] text-[#45671d] rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
+          <i class="fa-solid fa-code-compare text-xs" aria-hidden="true"></i> <span id="compareBtnLabel">Compare Mode</span>
         </button>
-
-        <!-- Public Portal Link -->
-        <a href="PublicWiki.html" target="_blank" class="px-4 py-2.5 bg-white border border-[#ebdcd0] text-[#182811] hover:text-[#45671d] rounded-full text-xs font-bold shadow-2xs flex items-center gap-1.5 transition-all">
-          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Public Portal
-        </a>
       </div>
     </header>
-
-    <!-- Top Diagnostic Statistics Ribbon (3 Clean Cards matching mockup) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-      <div class="tactile-card p-5 bg-white space-y-1">
-        <span class="text-[10px] uppercase font-extrabold text-[#788673] tracking-wider block">Evaluated Entries</span>
-        <strong id="statTotalCount" class="text-2xl font-black text-[#182811] block">Loading…</strong>
-      </div>
-      <div class="tactile-card p-5 bg-red-50/40 border border-red-200 space-y-1">
-        <span class="text-[10px] uppercase font-extrabold text-red-800 tracking-wider block">Toxic Ingredients</span>
-        <strong id="statHazardCount" class="text-2xl font-black text-red-700 block">—</strong>
-      </div>
-      <div class="tactile-card p-5 bg-amber-50/40 border border-amber-200 space-y-1">
-        <span class="text-[10px] uppercase font-extrabold text-amber-800 tracking-wider block">Caution Ingredients</span>
-        <strong id="statCautionCount" class="text-2xl font-black text-amber-700 block">—</strong>
-      </div>
-    </div>
 
     <!-- Active Compare Sticky Prompt Bar -->
     <div id="compareActiveBanner" class="hidden mb-6 p-4 rounded-2xl bg-[#f4f7ee] border-2 border-[#45671d] flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm transition-all">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-xl bg-[#45671d] text-white flex items-center justify-center shrink-0 text-sm">
-          <i class="fa-solid fa-code-compare"></i>
-        </div>
         <div>
-          <strong class="text-xs font-extrabold text-[#182811] block">Comparison Mode Active</strong>
-          <span class="text-[11px] text-[#586754]" id="compareSelectionPrompt">Select 2 compounds from the grid to compare canine &amp; feline toxicology side-by-side.</span>
+          <strong class="text-sm font-bold text-[#182811] block">Compare two ingredients</strong>
+          <span class="text-sm text-[#3f4a3a]" id="compareSelectionPrompt">Pick two ingredients below to see them side by side for dogs and cats.</span>
         </div>
       </div>
       <div class="flex items-center gap-2 self-stretch sm:self-auto">
         <button type="button" id="launchCompareBtn" disabled class="flex-1 sm:flex-initial px-5 py-2 rounded-xl bg-[#45671d] text-white text-xs font-extrabold opacity-50 cursor-not-allowed transition-all shadow-2xs">
-          View Side-by-Side (0/2)
+          Compare (0/2)
         </button>
         <button type="button" id="exitCompareBtn" class="px-3 py-2 rounded-xl bg-white border border-[#ebdcd0] text-[#788673] hover:text-[#182811] text-xs font-bold cursor-pointer">
           Exit
@@ -192,38 +177,34 @@
     </div>
 
     <!-- Species Perspective Switcher Ribbon matching mockup -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 p-3 bg-white rounded-2xl border border-[#ebdcd0] shadow-2xs">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#45671d]"></span>
-        <span class="text-xs font-extrabold text-[#182811] uppercase tracking-wide">Toxicological Calibration:</span>
+    <!-- One filter bar: search, species, categories -->
+    <div class="kg-filterbar flex flex-col xl:flex-row xl:items-center gap-3 mb-6">
+      <div class="relative w-full xl:w-80 shrink-0">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#788673] text-xs" aria-hidden="true"></i>
+        <input type="text" id="wikiSearchInput" placeholder="Search by name, other names or E-number" aria-label="Search ingredients" autocomplete="off" enterkeyhint="search" class="w-full bg-white border border-[#e6ddd2] rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#45671d]">
       </div>
-      <div class="flex items-center gap-2 flex-wrap" id="speciesPerspectiveButtonGroup">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div class="flex items-center gap-1.5 shrink-0" id="speciesPerspectiveButtonGroup" role="group" aria-label="Show risk for">
+        
         <button type="button" class="species-view-btn px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#45671d] text-white shadow-xs cursor-pointer transition-all" data-species="dual">
-          <i class="fa-solid fa-scale-balanced text-[11px] mr-1"></i> Dual-Species Matrix
+          Dogs and cats
         </button>
         <button type="button" class="species-view-btn px-4 py-1.5 rounded-full text-xs font-bold text-[#788673] bg-[#fbf9f6] border border-[#ebdcd0] hover:text-[#182811] cursor-pointer transition-all" data-species="canine">
-          🐶 Canine Focus
+          Dogs
         </button>
         <button type="button" class="species-view-btn px-4 py-1.5 rounded-full text-xs font-bold text-[#788673] bg-[#fbf9f6] border border-[#ebdcd0] hover:text-[#182811] cursor-pointer transition-all" data-species="feline">
-          🐱 Feline Focus
+          Cats
         </button>
       </div>
-    </div>
-
-    <!-- Search & Functional Filter Pills Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 bg-white p-4 rounded-2xl border border-[#ebdcd0] shadow-2xs">
-      <div class="relative w-full sm:max-w-md">
-        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#788673] text-xs"></i>
-        <input type="text" id="wikiSearchInput" placeholder="Search by compound name, alias, E-number, or hazard..." class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl pl-9 pr-4 py-2 text-xs font-semibold focus:outline-none focus:border-[#45671d]">
-      </div>
-
-      <div class="flex items-center gap-2 self-stretch sm:self-auto overflow-x-auto pb-1 sm:pb-0" id="wikiFilterButtonGroup">
+        <span class="kg-filter-sep" aria-hidden="true"></span>
+        <div class="flex items-center gap-2 overflow-x-auto min-w-0 flex-1 pb-1" id="wikiFilterButtonGroup">
         <!-- Filter pills are generated dynamically from API categories -->
+      </div>
       </div>
     </div>
 
     <!-- Full Ingredient Cards Grid (Loaded dynamically from database) -->
-    <div id="wikiCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div id="wikiCardsContainer" data-paginate="9" data-paginate-label="ingredients" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Loading skeleton -->
       <div class="tactile-card p-6 bg-white animate-pulse space-y-4">
         <div class="h-4 bg-slate-200 rounded w-1/3"></div>
@@ -244,9 +225,9 @@
 
     <!-- Empty Search Results Message -->
     <div id="wikiNoResults" class="hidden py-16 text-center text-[#788673] space-y-2">
-      <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-300"></i>
-      <h4 class="font-extrabold text-sm text-[#182811]">No Matching Clinical Dossiers Found</h4>
-      <p class="text-xs">Try searching by a broader chemical term, E-number, or select "All Compounds".</p>
+      <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-300" aria-hidden="true"></i>
+      <h2 class="font-bold text-base text-[#182811]">No ingredients match your search</h2>
+      <p class="text-sm">Try a shorter or more general name, or clear the filters.</p>
     </div>
 
     <!-- Detailed Clinical Dossier Modal -->
@@ -254,21 +235,21 @@
       <div class="bg-white rounded-3xl border border-[#ebdcd0] shadow-2xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-[#ebdcd0]">
           <div>
-            <span id="dossierModalCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-[#45671d]">Clinical Dossier</span>
+            <span id="dossierModalCategory" class="text-xs font-semibold text-[#45671d]">Ingredient</span>
             <h3 id="dossierModalTitle" class="font-extrabold text-xl text-[#182811]">Compound Name</h3>
-            <span id="dossierModalAliases" class="text-xs text-[#788673]">Chemical Aliases &amp; E-Codes</span>
+            <span id="dossierModalAliases" class="text-sm text-[#788673]">Other names</span>
           </div>
-          <button type="button" id="closeDossierModalBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[#182811] text-sm font-bold flex items-center justify-center transition-colors cursor-pointer">✕</button>
+          <button type="button" id="closeDossierModalBtn" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[#182811] text-sm font-bold flex items-center justify-center transition-colors cursor-pointer">✕</button>
         </div>
 
-        <div class="space-y-4 text-xs text-[#586754]">
+        <div class="space-y-4 text-sm text-[#3f4a3a]">
           <div id="dossierModalEmergencySection" class="p-4 rounded-2xl bg-red-50 border border-red-200 space-y-1.5 hidden">
-            <strong class="text-red-900 text-xs font-bold block uppercase tracking-wide"><i class="fa-solid fa-kit-medical mr-1"></i>Emergency Action</strong>
+            <strong class="text-red-900 text-sm font-bold block"><i class="fa-solid fa-kit-medical mr-1" aria-hidden="true"></i>If your pet ate this</strong>
             <div id="dossierModalAlternatives" class="leading-relaxed text-red-800 whitespace-pre-line space-y-1.5"></div>
           </div>
 
           <div class="p-4 rounded-2xl bg-[#fbf9f6] border border-[#ebdcd0] space-y-1.5">
-            <strong class="text-[#182811] text-xs font-bold block uppercase tracking-wide">Description &amp; Notes</strong>
+            <strong class="text-[#182811] text-sm font-bold block">About this ingredient</strong>
             <p id="dossierModalMechanism" class="leading-relaxed whitespace-pre-line">Detailed information about this ingredient.</p>
           </div>
 
@@ -277,9 +258,9 @@
         </div>
 
         <div class="pt-3 border-t border-[#ebdcd0] flex items-center justify-between text-xs">
-          <span class="text-[#788673] font-semibold">AAFCO &amp; FEDIAF 2026 Reference Ledger</span>
+          <span class="text-[#788673]">Based on AAFCO and FEDIAF 2026 guidelines</span>
           <button type="button" id="closeDossierModalBtn2" class="px-5 py-2 bg-[#45671d] hover:bg-[#324c14] text-white rounded-xl font-bold shadow-xs cursor-pointer">
-            Done Reading
+            Close
           </button>
         </div>
       </div>
@@ -290,18 +271,17 @@
       <div class="bg-white rounded-3xl border border-[#ebdcd0] shadow-2xl max-w-6xl w-full p-7 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-4 border-b border-[#ebdcd0]">
           <div>
-            <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#45671d] block mb-0.5">Comparative Veterinary Toxicology</span>
-            <h3 class="font-extrabold text-xl text-[#182811]">Side-by-Side Ingredient Comparison</h3>
+            <h3 class="font-extrabold text-xl text-[#182811]">Compare ingredients</h3>
           </div>
-          <button type="button" id="closeCompareModalBtn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#182811] text-base font-bold flex items-center justify-center transition-colors cursor-pointer" title="Close">✕</button>
+          <button type="button" id="closeCompareModalBtn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#182811] text-base font-bold flex items-center justify-center transition-colors cursor-pointer" title="Close" aria-label="Close">✕</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="compareColumnsContainer"></div>
 
         <div class="pt-4 border-t border-[#ebdcd0] flex items-center justify-between text-xs">
-          <span class="text-[#788673] font-semibold">Calibrated against 2026 AAFCO &amp; FEDIAF Adequacy Statements</span>
-          <button type="button" id="closeCompareModalBtn2" class="px-6 py-2.5 bg-[#45671d] hover:bg-[#324c14] text-white rounded-xl font-bold text-xs uppercase tracking-wider shadow-xs cursor-pointer transition-all">
-            Close Comparison
+          <span class="text-[#788673]">Based on AAFCO and FEDIAF 2026 guidelines</span>
+          <button type="button" id="closeCompareModalBtn2" class="px-5 py-2 bg-[#45671d] hover:bg-[#324c14] text-white rounded-xl font-bold text-sm cursor-pointer transition-all">
+            Close
           </button>
         </div>
       </div>
@@ -312,5 +292,6 @@
   <script src="app.js"></script>
   <script src="notifications.js"></script>
   <script src="wiki.js"></script>
+  <script src="pagination.js"></script>
 </body>
 </html>

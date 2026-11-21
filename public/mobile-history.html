@@ -13,23 +13,24 @@
 
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-[#ebdcd0] flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="Logo" class="w-7 h-7">
-      <h1 class="text-sm font-black text-[#182811]">Evaluation Logs</h1>
+      <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="" width="28" height="28" class="w-7 h-7">
+      <h1 class="text-base font-extrabold text-[#182811]">Scan history</h1>
     </div>
     <div class="flex items-center gap-2">
-      <span class="text-[10px] font-extrabold text-[#788673]">19 AUDITED</span>
+      <span class="hidden">19 AUDITED</span>
 
       <!-- Notification Bell -- every other mobile page has this; History was missing it
            (and the notifications.js script tag below) entirely. -->
       <div class="relative">
         <button type="button" id="notificationBellBtn" class="relative w-7 h-7 rounded-full bg-white border border-[#ebdcd0] text-[#182811] flex items-center justify-center shadow-2xs" title="Notifications">
+            <span class="sr-only">Notifications</span>
           <i class="fa-regular fa-bell text-xs"></i>
           <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow-xs">2</span>
         </button>
         <div id="notificationDropdown" class="hidden absolute right-[-48px] mt-2.5 w-72 sm:w-80 bg-white rounded-2xl border border-[#ebdcd0] shadow-2xl z-50 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between pb-2 border-b border-[#f5efe6]">
-            <span class="font-extrabold text-xs text-[#182811] uppercase tracking-wide">Notifications</span>
-            <button type="button" id="markAllReadBtn" class="text-[10.5px] font-bold text-[#45671d] hover:underline cursor-pointer">Mark read</button>
+            <span class="font-bold text-sm text-[#182811]">Notifications</span>
+            <button type="button" id="markAllReadBtn" class="text-[10.5px] font-bold text-[#45671d] hover:underline cursor-pointer">Mark all as read</button>
           </div>
           <div id="notificationListContainer" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
           <div class="pt-2 border-t border-[#f5efe6] text-center">
@@ -38,13 +39,8 @@
         </div>
       </div>
 
-      <!-- New Scan quick action -- desktop's history page has this in its header. -->
-      <a href="mobile-results.html" class="w-7 h-7 rounded-full bg-[#45671d] flex items-center justify-center text-xs text-white shadow-2xs" title="New Scan">
-        <i class="fa-solid fa-camera"></i>
-      </a>
-
-      <a href="mobile-settings.html" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811]">
-        <i class="fa-solid fa-gear"></i>
+      <a href="mobile-profile.html" class="kg-hdr-btn" aria-label="Your profile" title="Your profile">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
       </a>
     </div>
   </header>
@@ -54,109 +50,73 @@
     <!-- 4 Stats Counters -->
     <div class="grid grid-cols-2 gap-2 text-center">
       <div class="bg-white p-2.5 rounded-xl border border-[#ebdcd0]">
-        <span class="text-[9px] uppercase font-bold text-[#788673] block">Evaluated</span>
-        <strong class="text-sm font-black text-[#182811]">19 Records</strong>
+        <span class="text-xs font-semibold text-[#788673] block">All scans</span>
+        <strong class="text-base font-extrabold text-[#182811] tabular-nums">—</strong>
       </div>
       <div class="bg-white p-2.5 rounded-xl border border-[#ebdcd0]">
-        <span class="text-[9px] uppercase font-bold text-[#16a34a] block">Safe</span>
-        <strong class="text-sm font-black text-emerald-700">16 Clear</strong>
+        <span class="text-xs font-semibold text-emerald-800 block">Safe</span>
+        <strong class="text-base font-extrabold text-emerald-700 tabular-nums">—</strong>
       </div>
       <div class="bg-white p-2.5 rounded-xl border border-[#ebdcd0]">
-        <span class="text-[9px] uppercase font-bold text-[#b45309] block">Caution</span>
-        <strong class="text-sm font-black text-amber-700">2 Flagged</strong>
+        <span class="text-xs font-semibold text-amber-800 block">Caution</span>
+        <strong class="text-base font-extrabold text-amber-700 tabular-nums">—</strong>
       </div>
       <div class="bg-white p-2.5 rounded-xl border border-[#ebdcd0]">
-        <span class="text-[9px] uppercase font-bold text-red-600 block">Critical</span>
-        <strong class="text-sm font-black text-red-700">1 Toxic</strong>
+        <span class="text-xs font-semibold text-red-800 block">Toxic</span>
+        <strong class="text-base font-extrabold text-red-700 tabular-nums">—</strong>
       </div>
     </div>
 
     <!-- Search Input -->
     <div class="relative w-full">
-      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#788673] text-xs"></i>
-      <input type="text" id="historySearchInput" placeholder="Filter by product name, token, or batch..." class="w-full bg-white border border-[#ebdcd0] rounded-xl pl-9 pr-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#45671d]">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#788673] text-sm" aria-hidden="true"></i>
+      <input type="text" id="historySearchInput" placeholder="Search by product or pet" aria-label="Search scan history" autocomplete="off" class="w-full bg-white border border-[#ebdcd0] rounded-xl pl-9 pr-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#45671d]">
     </div>
 
     <!-- Filter Pills -->
-    <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="historyFilterButtonGroup">
-      <button type="button" class="history-filter-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[#45671d] text-white shrink-0 shadow-xs" data-filter="all">All audits</button>
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="historyFilterButtonGroup" role="group" aria-label="Filter by result">
+      <button type="button" class="history-filter-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[#45671d] text-white shrink-0 shadow-xs" data-filter="all">All</button>
       <button type="button" class="history-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="caution">Caution</button>
-      <button type="button" class="history-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="lethal">Lethal</button>
+      <button type="button" class="history-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="lethal">Toxic</button>
       <button type="button" class="history-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="safe">Safe</button>
     </div>
 
     <!-- Log Items Stack -->
-    <div class="space-y-2.5 pt-1">
-
-      <div class="tactile-card p-3.5 space-y-1 bg-white border-l-4 border-l-[#ff9800]">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] font-bold text-slate-500">#KG-9021 • Oct 19</span>
-          <span class="px-2 py-0.5 rounded bg-orange-100 text-[#b45309] font-extrabold text-[8.5px]">CAUTION</span>
-        </div>
-        <h4 class="font-black text-xs text-[#182811]">Smokey Beef Jerky Strips</h4>
-        <p class="text-[10.5px] text-[#788673]">Buster (Canine) • BHA synthetic preservative flagged.</p>
-      </div>
-
-      <div class="tactile-card p-3.5 space-y-1 bg-white border-l-4 border-l-[#16a34a]">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] font-bold text-slate-500">#KG-8994 • Oct 18</span>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold text-[8.5px]">SAFE</span>
-        </div>
-        <h4 class="font-black text-xs text-[#182811]">Wild Alaskan Salmon Entrée</h4>
-        <p class="text-[10.5px] text-[#788673]">Milo (Feline) • Clean amino balance with Taurine &amp; Omega-3.</p>
-      </div>
-
-      <div class="tactile-card p-3.5 space-y-1 bg-white border-l-4 border-l-red-600">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] font-bold text-slate-500">#KG-8812 • Oct 15</span>
-          <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-extrabold text-[8.5px]">LETHAL</span>
-        </div>
-        <h4 class="font-black text-xs text-[#182811]">Dental Care Sweetener Chews</h4>
-        <p class="text-[10.5px] text-[#788673]">Buster (Canine) • Contained Xylitol (acute hypoglycemia).</p>
-      </div>
-
-      <div class="tactile-card p-3.5 space-y-1 bg-white border-l-4 border-l-purple-600">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] font-bold text-slate-500">#KG-8750 • Oct 12</span>
-          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-extrabold text-[8.5px]">PROHIBITED</span>
-        </div>
-        <h4 class="font-black text-xs text-[#182811]">Semi-Moist Tender Bites</h4>
-        <p class="text-[10.5px] text-[#788673]">Milo (Feline) • Contained Propylene Glycol (Heinz body anemia).</p>
-      </div>
-
+    <div class="space-y-2.5 pt-1" data-paginate="8" data-paginate-label="scans">
+      <div class="tactile-card p-5 text-center text-sm text-[#788673]">Loading your scans…</div>
     </div>
 
     <!-- Export Clinical Ledger Banner -->
-    <div class="tactile-card p-4 bg-[#182811] text-white flex flex-col items-center text-center gap-2.5 shadow-md">
+    <div class="tactile-card p-4 bg-white flex flex-col gap-3">
       <div>
-        <h3 class="text-xs font-extrabold text-white">Need these for your vet?</h3>
-        <p class="text-[10.5px] text-slate-300">Export the full ledger as a clinical report.</p>
+        <h2 class="text-base font-bold text-[#182811]">Need these for your vet?</h2>
+        <p class="text-sm text-[#788673]">Print your history or save it as a PDF.</p>
       </div>
-      <button onclick="window.print()" class="w-full py-2 rounded-xl bg-[#ffe066] text-[#182811] font-black text-[11px] uppercase tracking-wider shadow-md">
-        Export clinical ledger →
+      <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-[#45671d] text-white font-bold text-sm">
+        <i class="fa-solid fa-print mr-1" aria-hidden="true"></i> Print history
       </button>
     </div>
   </main>
 
   <!-- Floating Center Elevated Dock (Option 03/06) -->
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Main">
     <a href="mobile-index.html" class="mobile-nav-item">
       <i class="fa-solid fa-shapes"></i>
-      <span>Overview</span>
+      <span>Home</span>
     </a>
     <a href="mobile-wiki.html" class="mobile-nav-item">
       <i class="fa-solid fa-book-medical"></i>
       <span>Wiki</span>
     </a>
-    <a href="mobile-results.html" class="scan-fab-container">
+    <a href="mobile-results.html" class="scan-fab-container" aria-label="Scan and check food">
       <div class="scan-fab-bubble">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
       </div>
       <span class="scan-fab-label">Scan</span>
     </a>
-    <a href="mobile-history.html" class="mobile-nav-item active">
+    <a href="mobile-history.html" class="mobile-nav-item active" aria-current="page">
       <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Logs</span>
+      <span>History</span>
     </a>
     <a href="mobile-pets.html" class="mobile-nav-item">
       <i class="fa-solid fa-paw"></i>
@@ -166,5 +126,6 @@
 
   <script src="app.js"></script>
   <script src="notifications.js"></script>
+  <script src="pagination.js"></script>
 </body>
 </html>

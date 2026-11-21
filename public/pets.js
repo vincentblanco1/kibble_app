@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!modal) return;
 
     if (editingPetId) {
-      const pet = pets.find(p => p.id === editingPetId);
+      const pet = pets.find(p => String(p.id) === String(editingPetId));   // data-id is text, API ids may be numbers
       if (pet) {
         modalTitle.textContent = `Edit ${pet.name}'s Profile`;
         savePetSubmitBtn.textContent = 'Update Profile';
@@ -353,8 +353,8 @@ document.addEventListener('DOMContentLoaded', () => {
     gridContainer.innerHTML = pets.map(pet => {
       const isCanine = (pet.species || '').toLowerCase() === 'canine';
       const speciesBadge = isCanine 
-        ? '<span class="px-2 py-0.5 rounded-full bg-orange-100 text-[#b45309] font-extrabold text-[9px] uppercase border border-orange-200">Canine</span>'
-        : '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-extrabold text-[9px] uppercase border border-purple-200">Feline</span>';
+        ? '<span class="px-2 py-0.5 rounded-full bg-orange-100 text-[#b45309] font-extrabold text-[9px] uppercase border border-orange-200">Dog</span>'
+        : '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-extrabold text-[9px] uppercase border border-purple-200">Cat</span>';
 
       // Custom Picture OR Emoji Fallback
       let avatarHtml = '';
@@ -403,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Secondary Metric Strip -->
           <div class="grid grid-cols-3 gap-2 text-xs bg-[#fbf9f6] p-3 rounded-xl border border-[#ebdcd0]">
             <div>
-              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Life Stage</span>
+              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Age</span>
               <strong class="text-[#182811] text-[11px] block truncate">${pet.ageBracket || 'Adult'}</strong>
             </div>
             <div>
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <strong class="text-[#182811] text-[11px] block">${pet.weightKg ? pet.weightKg + ' kg' : '— kg'}</strong>
             </div>
             <div>
-              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Daily Energy</span>
+              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Daily calories</span>
               <strong class="text-[#182811] text-[11px] block">${pet.dailyCalorieGoal || '500'} kcal</strong>
             </div>
           </div>
@@ -419,26 +419,26 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Gender, birth date, vaccine and deworming -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-[#fbf9f6] p-3 rounded-xl border border-[#ebdcd0]">
             <div>
-              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Gender</span>
+              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Sex</span>
               <strong class="text-[#182811] text-[11px] block truncate">${pet.gender || '—'}</strong>
             </div>
             <div>
-              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Birth Date</span>
+              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Birth date</span>
               <strong class="text-[#182811] text-[11px] block truncate">${kgDay(pet.birthdate)}</strong>
             </div>
             <div>
-              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Vaccine</span>
+              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Vaccines</span>
               <strong class="text-[#182811] text-[11px] block truncate">${pet.vaccineStatus || '—'}</strong>
             </div>
             <div>
-              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Last Deworming</span>
+              <span class="text-[9.5px] uppercase font-bold text-[#788673] block">Last deworming</span>
               <strong class="text-[#182811] text-[11px] block truncate">${kgDay(pet.dewormingDate)}</strong>
             </div>
           </div>
 
           <!-- Clean Full-Phrase Sensitivities Cloud (No letter-splitting) -->
           <div class="space-y-1.5">
-            <span class="text-[10px] uppercase font-extrabold text-[#788673] block">Active Clinical Sensitivities &amp; Watches</span>
+            <span class="text-[10px] uppercase font-extrabold text-[#788673] block">Allergies and ingredients to avoid</span>
             <div class="flex flex-wrap gap-1.5 min-h-[38px]">
               ${tags.length > 0 
                 ? tags.map(phrase => {
@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     return `<span class="px-2.5 py-1 rounded-lg border font-bold text-[10.5px] leading-tight ${badgeClass}">${phrase}</span>`;
                   }).join('')
-                : '<span class="text-[11px] text-[#788673] italic">No active contraindications registered.</span>'
+                : '<span class="text-[11px] text-[#788673] italic">No allergies added.</span>'
               }
             </div>
           </div>
@@ -460,8 +460,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Footer Hook -->
           <div class="pt-3 border-t border-[#ebdcd0] flex items-center justify-between text-xs">
             <div>
-              <span class="text-[#788673] block text-[10.5px]">Last Evaluated: <strong class="text-[#182811]">${pet.lastScanDate || 'No scans yet'}</strong></span>
-              <span class="text-[10px] text-[#788673]">Batch: <strong>${pet.lastScanBatch || '—'}</strong></span>
+              <span class="text-[#788673] block text-[10.5px]">Last scan: <strong class="text-[#182811]">${pet.lastScanDate || 'No scans yet'}</strong></span>
+              <span class="text-[10px] text-[#788673]">Scan: <strong>${pet.lastScanBatch || '—'}</strong></span>
             </div>
             <a href="results.html?pet=${pet.id}" class="px-3.5 py-1.5 bg-[#45671d]/10 hover:bg-[#45671d] hover:text-white text-[#45671d] font-extrabold rounded-xl transition-all flex items-center gap-1.5 text-xs">
               <i class="fa-solid fa-camera text-[10px]"></i> Scan for ${pet.name}
@@ -477,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', async (e) => {
         e.stopPropagation();
         const id = btn.getAttribute('data-id');
-        const target = pets.find(p => p.id === id);
+        const target = pets.find(p => String(p.id) === String(id));
         if (confirm(`Are you sure you want to archive ${target ? target.name : 'this companion'}?`)) {
           try {
             const response = await fetch('/api/pets/' + encodeURIComponent(id), { method: 'DELETE' });

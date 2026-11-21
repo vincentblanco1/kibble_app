@@ -30,10 +30,10 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
-  font-weight: 700;
-  color: #788673;
-  gap: 2.5px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #5c6857;
+  gap: 3px;
   flex: 1;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -68,18 +68,18 @@ body {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #45671d 0%, #2f4912 100%);
+  background: var(--kg-accent, #F2C14E);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px -2px rgba(69, 103, 29, 0.45), 0 0 0 4px #ffffff;
-  transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 6px 14px -4px rgba(24, 40, 17, 0.35), 0 0 0 4px #ffffff;
+  transition: transform 0.12s ease;
 }
 
 .scan-fab-bubble i {
   font-size: 20px;
-  color: #ffffff !important;
+  color: #182811 !important;
 }
 
 .scan-fab-container:active .scan-fab-bubble {
@@ -87,8 +87,8 @@ body {
 }
 
 .scan-fab-label {
-  font-size: 9.5px;
-  font-weight: 800;
+  font-size: 0.6875rem;
+  font-weight: 700;
   color: #45671d;
   margin-top: 2px;
   letter-spacing: 0.2px;
@@ -189,3 +189,22 @@ body {
   flex-shrink: 0 !important;
   margin-left: auto !important;
 }
+/* iOS zooms the page when a focused field is under 16px, so mobile fields use 16px. */
+html :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  font-size: 1rem;
+}
+
+/* Header icon buttons: one size (36px touch target is the floor; 44px+ is ideal). */
+html #notificationBellBtn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+}
+html header .w-7.h-7, html header .w-8.h-8 { width: 2.25rem; height: 2.25rem; }
+
+/* Pet picker on the scan page: readable sizes. */
+.species-option-card h4 { font-size: 0.875rem !important; }
+.species-option-card p { font-size: 0.75rem !important; }
+
+/* Flat page background on mobile too. */
+body.botanical-canvas { background-image: none; }

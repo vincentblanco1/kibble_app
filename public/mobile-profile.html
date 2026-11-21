@@ -14,13 +14,13 @@
   <!-- Mobile Top Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-[#ebdcd0] flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <a href="mobile-index.html" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811]">
-        <i class="fa-solid fa-arrow-left"></i>
+      <a href="mobile-index.html" aria-label="Back to home" class="w-9 h-9 rounded-full bg-white border border-[#e6ddd2] flex items-center justify-center text-sm text-[#182811]">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       </a>
-      <h1 class="text-sm font-black text-[#182811]">User Profile</h1>
+      <h1 class="text-base font-extrabold text-[#182811]">Your profile</h1>
     </div>
-    <a href="mobile-settings.html" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811]">
-      <i class="fa-solid fa-gear"></i>
+    <a href="mobile-settings.html" aria-label="Settings" class="w-9 h-9 rounded-full bg-white border border-[#e6ddd2] flex items-center justify-center text-sm text-[#182811]">
+      <i class="fa-solid fa-gear" aria-hidden="true"></i>
     </a>
   </header>
 
@@ -31,7 +31,7 @@
         <div id="profileAvatarInitials" class="w-full h-full rounded-full border-4 border-[#45671d] bg-[#45671d] flex items-center justify-center">
           <span class="text-white font-extrabold text-2xl" id="profileInitialsText">U</span>
         </div>
-        <img id="profileAvatarPreview" src="" alt="Avatar" class="hidden absolute inset-0 w-full h-full rounded-full object-cover border-4 border-[#45671d]">
+        <img id="profileAvatarPreview" src="" alt="Your profile photo" class="hidden absolute inset-0 w-full h-full rounded-full object-cover border-4 border-[#45671d]">
         <label id="avatarUploadLabel" for="avatarInput" class="hidden absolute bottom-0 right-0 w-6 h-6 bg-[#45671d] text-white rounded-full flex items-center justify-center text-[10px] cursor-pointer shadow-md">
           <i class="fa-solid fa-camera"></i>
         </label>
@@ -40,46 +40,45 @@
       <div>
         <h2 id="displayFullName" class="text-base font-black text-[#182811]">—</h2>
         <p id="displayEmail" class="text-xs text-[#788673]">—</p>
-        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Verified Pet Caregiver</span>
       </div>
-      <button type="button" id="editToggleBtn" class="mt-2 px-4 py-1.5 rounded-full bg-[#45671d] text-white text-xs font-bold shadow-xs">
-        <i class="fa-solid fa-pen text-[10px] mr-1"></i> Edit Demographic Data
+      <button type="button" id="editToggleBtn" class="mt-2 px-4 py-2 rounded-xl bg-white border border-[#e6ddd2] text-[#182811] text-sm font-semibold">
+        <i class="fa-solid fa-pen text-xs mr-1" aria-hidden="true"></i> Edit profile
       </button>
     </div>
 
     <!-- User Form -->
     <form id="userProfileForm" class="tactile-card p-5 bg-white space-y-3.5 text-xs">
-      <h3 class="font-extrabold text-xs text-[#182811] uppercase tracking-wider pb-1 border-b border-[#f5efe6]">Personal Information</h3>
+      <h3 class="font-bold text-base text-[#182811]">Personal details</h3>
       
       <div>
-        <label class="font-bold text-[#788673] block mb-1">First Name</label>
-        <input type="text" id="firstNameInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="firstNameInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">First name</label>
+        <input type="text" id="firstNameInput" placeholder=" " autocomplete="given-name" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Middle Name</label>
-        <input type="text" id="middleNameInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="middleNameInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Middle name</label>
+        <input type="text" id="middleNameInput" placeholder=" " autocomplete="additional-name" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Last Name</label>
-        <input type="text" id="lastNameInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="lastNameInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Last name</label>
+        <input type="text" id="lastNameInput" placeholder=" " autocomplete="family-name" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Email Address</label>
-        <input type="email" id="emailInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="emailInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Email</label>
+        <input type="email" id="emailInput" placeholder=" " spellcheck="false" autocomplete="email" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="font-bold text-[#788673] block mb-1">Birthdate</label>
-          <input type="date" id="birthdateInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-2.5 py-2 font-semibold">
+          <label for="birthdateInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Birth date</label>
+          <input type="date" id="birthdateInput" autocomplete="bday" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-2.5 py-2 font-semibold">
         </div>
         <div>
-          <label class="font-bold text-[#788673] block mb-1">Computed Age</label>
+          <label for="computedAgeDisplay" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Age</label>
           <input type="text" id="computedAgeDisplay" readonly class="w-full bg-slate-100 border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold text-[#788673]">
         </div>
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Gender</label>
-        <select id="genderInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="genderInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Sex</label>
+        <select id="genderInput" autocomplete="sex" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="">— Select —</option>
           <option value="Male">Male</option>
           <option value="Female">Female</option>
@@ -87,29 +86,29 @@
         </select>
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Country</label>
-        <select id="countryInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="countryInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Country</label>
+        <select id="countryInput" autocomplete="country-name" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="">Select Country</option>
           <option value="Philippines">Philippines</option>
         </select>
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Region / Province</label>
-        <select id="regionInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="regionInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Region</label>
+        <select id="regionInput" autocomplete="address-level1" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="">Select Region</option>
           <option value="Metro Manila">Metro Manila (NCR)</option>
         </select>
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">City / Municipality</label>
-        <select id="cityInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="cityInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">City or municipality</label>
+        <select id="cityInput" autocomplete="address-level2" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="">Select City</option>
           <option value="Las Piñas">Las Piñas</option>
         </select>
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Barangay</label>
-        <select id="barangayInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+        <label for="barangayInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Barangay</label>
+        <select id="barangayInput" autocomplete="address-level3" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="">Select Barangay</option>
           <option value="Almanza Dos">Almanza Dos</option>
           <option value="Almanza Uno">Almanza Uno</option>
@@ -134,9 +133,9 @@
         </select>
       </div>
 
-      <h3 class="font-extrabold text-xs text-[#182811] uppercase tracking-wider pb-1 border-b border-[#f5efe6] pt-2">Pet Caregiver Details</h3>
+      <h3 class="font-bold text-base text-[#182811] pt-3">You and your pets</h3>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Caregiver Role</label>
+        <label for="caregiverRoleInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Role</label>
         <select id="caregiverRoleInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="Primary Caregiver">Primary Caregiver</option>
           <option value="Co-Caregiver">Co-Caregiver</option>
@@ -147,19 +146,19 @@
       </div>
       <div>
         <div class="flex items-center justify-between mb-1">
-          <label class="font-bold text-[#788673]">Pet Count</label>
-          <a href="mobile-pets.html" class="text-[10px] font-bold text-[#45671d]">Manage in Pets →</a>
+          <label for="petCountInput" class="font-semibold text-sm text-[#3f4a3a]">Number of pets</label>
+          <a href="mobile-pets.html" class="text-sm font-semibold text-[#45671d]">Manage pets</a>
         </div>
         <div class="relative">
           <input type="text" id="petCountInput" value="" readonly class="w-full bg-slate-100 border border-[#ebdcd0] rounded-xl px-3 py-2 font-bold text-[#182811] cursor-not-allowed">
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" title="Synced from Pet Profiles database">
-            <i class="fa-solid fa-lock"></i>
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" title="Counted from My pets">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
           </span>
         </div>
-        <p class="text-[10px] text-[#788673] mt-1">Automatically computed from your verified Pet Profiles.</p>
+        <p class="text-xs text-[#788673] mt-1">Counted from My pets.</p>
       </div>
       <div>
-        <label class="font-bold text-[#788673] block mb-1">Primary Feeding Method</label>
+        <label for="feedingStyleInput" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Main type of food</label>
         <select id="feedingStyleInput" disabled class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
           <option value="Commercial Dry Kibble">Commercial Dry Kibble</option>
           <option value="Commercial Wet Food">Commercial Wet Food</option>
@@ -170,45 +169,41 @@
 
       <!-- Action Buttons Bar -->
       <div id="profileActionButtonsBar" class="hidden items-center justify-end gap-2 pt-3 border-t border-[#f5efe6]">
-        <button type="button" id="cancelProfileEditBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-100 font-bold text-xs text-[#182811]">Cancel</button>
-        <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#45671d] font-bold text-xs text-white shadow-xs">Save Changes</button>
+        <button type="button" id="cancelProfileEditBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 font-semibold text-sm text-[#182811]">Cancel</button>
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#45671d] font-bold text-sm text-white">Save changes</button>
       </div>
     </form>
 
     <!-- Session & Account Security -->
     <div class="tactile-card p-5 bg-white space-y-3">
-      <h3 class="font-extrabold text-xs text-[#182811] uppercase tracking-wider pb-1 border-b border-[#f5efe6]">Session &amp; Security</h3>
-      <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-red-50/50 border border-red-100 text-xs">
-        <div>
-          <p class="font-bold text-red-700">Log Out of Account</p>
-          <p class="text-[10.5px] text-[#788673]">Ends your local session on this device.</p>
-        </div>
-        <button type="button" id="accountLogoutBtn" class="px-3.5 py-2 rounded-xl bg-red-100 text-red-700 font-extrabold text-[10.5px] uppercase tracking-wider shrink-0 flex items-center gap-1.5 shadow-2xs">
-          <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+      <div class="flex items-center justify-between gap-3 text-sm">
+        <p class="text-[#788673]">Sign out on this device.</p>
+        <button type="button" id="accountLogoutBtn" class="px-4 py-2.5 rounded-xl bg-white border border-[#e6ddd2] text-red-700 font-semibold text-sm shrink-0 flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign out
         </button>
       </div>
     </div>
   </main>
 
   <!-- Mobile Floating Bottom Navigation Bar -->
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Main">
     <a href="mobile-index.html" class="mobile-nav-item">
       <i class="fa-solid fa-shapes"></i>
-      <span>Overview</span>
+      <span>Home</span>
     </a>
     <a href="mobile-wiki.html" class="mobile-nav-item">
       <i class="fa-solid fa-book-medical"></i>
       <span>Wiki</span>
     </a>
-    <a href="mobile-results.html" class="scan-fab-container">
+    <a href="mobile-results.html" class="scan-fab-container" aria-label="Scan and check food">
       <div class="scan-fab-bubble">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
       </div>
       <span class="scan-fab-label">Scan</span>
     </a>
     <a href="mobile-history.html" class="mobile-nav-item">
       <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Logs</span>
+      <span>History</span>
     </a>
     <a href="mobile-pets.html" class="mobile-nav-item">
       <i class="fa-solid fa-paw"></i>

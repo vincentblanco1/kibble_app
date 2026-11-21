@@ -36,48 +36,6 @@
     <style>
         body {
             background-color: #fbf9f6;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        .highlight-yellow {
-            background-color: #fef08a;
-            padding: 0 4px;
-            border-radius: 6px;
-        }
-        .auth-desktop-arch {
-            border-top-left-radius: 220px;
-            border-top-right-radius: 220px;
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
-            overflow: visible;
-            position: relative;
-            background: #e2ded4;
-        }
-        .auth-clip-inner {
-            border-top-left-radius: 220px;
-            border-top-right-radius: 220px;
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
-            overflow: hidden;
-            width: 100%;
-            height: 100%;
-        }
-        .floating-auth-chip {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(12px);
-            border: 1.2px solid #ebdcd0;
-            box-shadow: 0 16px 35px -4px rgba(24, 40, 17, 0.18);
-            z-index: 30;
-            transition: transform 0.3s ease;
-        }
-        .floating-auth-chip:hover {
-            transform: translateY(-3px) rotate(0deg) scale(1.02);
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(-3deg); }
-            50% { transform: translateY(-6px) rotate(-2deg); }
-        }
-        .animate-float {
-            animation: floatSlow 5s ease-in-out infinite;
         }
         .fade-slide {
             transition: opacity 0.4s ease, transform 0.4s ease;
@@ -87,33 +45,27 @@
 <body class="bg-brand-canvas text-brand-ink antialiased min-h-screen w-full flex selection:bg-[#45671d] selection:text-white font-sans overflow-x-hidden">
 
     <!-- Left Editorial Panel with Arched Preview & Blobs -->
-    <section class="hidden lg:flex w-full xl:w-[55%] relative items-center justify-center p-12 overflow-hidden bg-[#fbf9f6]">
+    <section aria-labelledby="editorialHeading" class="hidden lg:flex w-full xl:w-[55%] relative items-center justify-center p-12 overflow-hidden bg-[#fbf9f6]">
         
-        <!-- Decorative Background Blobs with Gentle Pulse -->
-        <div class="absolute top-16 left-16 w-72 h-72 bg-[#fde047]/60 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div class="absolute bottom-10 right-10 w-80 h-80 bg-[#bbf7d0]/60 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-24 right-24 w-20 h-20 bg-[#ff7e1b]/30 rounded-full blur-xl pointer-events-none"></div>
 
         <div class="relative z-10 max-w-lg space-y-8">
             
             <!-- Headline & Subtitle -->
             <div class="space-y-3">
-                <h1 class="font-display font-800 text-4xl lg:text-5xl text-brand-ink leading-tight fade-slide" id="editorialHeading">
-                    One dashboard for every whisker &amp; <span class="highlight-yellow">wag.</span>
+                <h1 class="font-display font-extrabold text-4xl lg:text-5xl text-brand-ink leading-tight fade-slide" id="editorialHeading">
+                    Check your pet's food before it goes in the bowl
                 </h1>
-                <p class="text-slate-600 text-sm lg:text-base font-medium leading-relaxed fade-slide" id="editorialSub">
-                    Instant, veterinary-grade pet food evaluation in one calm place.
+                <p class="text-slate-600 text-base leading-relaxed fade-slide" id="editorialSub">
+                    Scan labels, keep a profile for each dog and cat, and see every result in one place.
                 </p>
             </div>
 
             <!-- Arched Photo Container with Smooth Cross-Fade -->
-            <div class="relative w-full max-w-md h-[420px] auth-desktop-arch shadow-xl mx-auto my-4">
-                <div class="auth-clip-inner">
-                    <img id="editorialImg" src="additional 1.jpg" alt="Companion pets" class="w-full h-full object-cover object-center fade-slide" />
-                </div>
+            <div class="relative w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden bg-[#e2ded4]">
+                <img id="editorialImg" src="additional 1.jpg" alt="A happy dog" width="1600" height="1067" fetchpriority="high" class="w-full h-full object-cover object-center fade-slide" />
                 
-                <!-- Dynamic Profile Chip with Floating Animation -->
-                <div id="editorialChip" class="floating-auth-chip absolute top-16 -left-6 px-4 py-3 rounded-2xl flex items-center gap-3 animate-float">
+                <!-- Kept (hidden) because the inline script below still writes to these ids -->
+                <div id="editorialChip" class="hidden" aria-hidden="true">
                     <span class="text-2xl" id="chipEmoji">🐶</span>
                     <div>
                         <strong class="text-xs font-black text-[#182811] block" id="chipTitle">Buster (Canine)</strong>
@@ -128,32 +80,27 @@
     <!-- Right Auth Panel -->
     <main class="w-full lg:w-1/2 xl:w-[45%] flex items-center justify-center px-6 py-10 bg-brand-canvas overflow-y-auto">
         <div class="w-full max-w-[440px]">
-            <div class="bg-white rounded-[32px] border border-brand-line p-8 sm:p-10 shadow-xl space-y-5">
+            <div class="bg-white rounded-2xl border border-brand-line p-8 sm:p-10 shadow-sm space-y-5">
                 
                 <!-- Brand Header -->
                 <div class="flex items-center justify-between">
                     <a href="landing.html" class="flex items-center gap-2.5 group">
-                        <div class="w-9 h-9 rounded-xl bg-[#45671d] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-                            <i class="fa-solid fa-shield-paw text-sm"></i>
-                        </div>
-                        <div>
-                            <span class="font-display font-800 text-base tracking-tight text-brand-ink block leading-none">KibbleGuard</span>
-                            <span class="text-[8px] font-extrabold text-[#45671d] tracking-widest uppercase">Safety Lab</span>
-                        </div>
+                        <img src="kibbleguard-logo.png" alt="" width="36" height="36" class="w-9 h-9 object-contain">
+                        <span class="font-display font-extrabold text-lg text-brand-ink">KibbleGuard</span>
                     </a>
                 </div>
 
                 <div class="space-y-1">
-                    <h2 id="authTitle" class="font-display font-800 text-2xl text-brand-ink">
+                    <h2 id="authTitle" class="font-display font-extrabold text-2xl text-brand-ink">
                         Welcome <span class="highlight-yellow" id="titleHighlight">back</span>
                     </h2>
-                    <p id="authSub" class="text-brand-muted text-xs leading-relaxed">Access your scans and the ingredient database.</p>
+                    <p id="authSub" class="text-[#5c6857] text-sm leading-relaxed">Access your scans and the ingredient database.</p>
                 </div>
 
                 <!-- Mode Switcher Tabs -->
                 <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
-                    <button type="button" id="tabLogin" class="py-2.5 text-xs font-bold rounded-xl bg-white text-[#45671d] shadow-xs transition-all">Log In</button>
-                    <button type="button" id="tabSignup" class="py-2.5 text-xs font-bold rounded-xl text-brand-muted hover:text-brand-ink transition-all">Create Account</button>
+                    <button type="button" id="tabLogin" class="py-2.5 text-xs font-bold rounded-xl bg-white text-[#45671d] shadow-xs transition-all">Log in</button>
+                    <button type="button" id="tabSignup" class="py-2.5 text-xs font-bold rounded-xl text-brand-muted hover:text-brand-ink transition-all">Create account</button>
                 </div>
 
                 <!-- Main Form -->
@@ -162,17 +109,17 @@
                     <!-- Signup-Specific Initial Pet Setup -->
                     <div id="signupFields" class="space-y-4 hidden">
                         <div>
-                            <label class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider mb-1">Your Name *</label>
-                            <input type="text" id="ownerNameInput" placeholder="e.g. Maria Santos" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
+                            <label for="ownerNameInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Your name *</label>
+                            <input type="text" id="ownerNameInput" autocomplete="name" placeholder="e.g. Maria Santos" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider mb-1">Primary Pet's Name *</label>
-                            <input type="text" id="petNameInput" placeholder="e.g. Luna" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
+                            <label for="petNameInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Your pet's name *</label>
+                            <input type="text" id="petNameInput" autocomplete="off" placeholder="e.g. Luna" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider mb-1">Target Species *</label>
-                            <div class="grid grid-cols-2 gap-2">
-                                <label class="species-card cursor-pointer border-2 border-[#45671d] bg-emerald-50/50 p-2.5 rounded-xl flex items-center gap-2 transition-all hover:scale-[1.01]">
+                            <p id="speciesGroupLabel" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Dog or cat? *</p>
+                            <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="speciesGroupLabel">
+                                <label class="species-card cursor-pointer border-2 border-[#45671d] bg-emerald-50/50 p-2.5 rounded-xl flex items-center gap-2 transition-all">
                                     <input type="radio" name="speciesRadio" value="Canine" checked class="hidden">
                                     <img src="additional 1.jpg" class="w-7 h-7 rounded-lg object-cover" alt="Dog">
                                     <div class="text-left leading-tight">
@@ -180,7 +127,7 @@
                                         <span class="text-[9px] text-brand-muted font-bold">Canine</span>
                                     </div>
                                 </label>
-                                <label class="species-card cursor-pointer border-2 border-brand-line bg-[#fbf9f6] p-2.5 rounded-xl flex items-center gap-2 transition-all hover:scale-[1.01]">
+                                <label class="species-card cursor-pointer border-2 border-brand-line bg-[#fbf9f6] p-2.5 rounded-xl flex items-center gap-2 transition-all">
                                     <input type="radio" name="speciesRadio" value="Feline" class="hidden">
                                     <img src="additional 3.jpg" class="w-7 h-7 rounded-lg object-cover" alt="Cat">
                                     <div class="text-left leading-tight">
@@ -199,28 +146,28 @@
                     <!-- Email Field -->
                     <div>
                         <div class="flex justify-between items-center mb-1">
-                            <label class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider">Email Address *</label>
+                            <label for="emailInput" class="block text-sm font-semibold text-[#3f4a3a]">Email *</label>
                             <span id="emailValidationMsg" class="text-[10px] font-bold hidden"></span>
                         </div>
-                        <input type="email" id="emailInput" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
+                        <input type="email" id="emailInput" inputmode="email" spellcheck="false" autocomplete="username" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
                     </div>
 
                     <!-- Email Verification Code (shown after requesting a code) -->
                     <div id="verificationCodeGroup" class="hidden">
-                        <label for="verificationCodeInput" class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider mb-1">Email Verification Code *</label>
+                        <label for="verificationCodeInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Verification code *</label>
                         <input type="text" id="verificationCodeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter the 6-digit code" class="w-full px-4 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold tracking-[0.3em] focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
-                        <p class="text-[10px] text-brand-muted mt-1">Check your inbox. The code expires in 10 minutes.</p>
+                        <p class="text-xs text-[#5c6857] mt-1">Check your inbox. The code expires in 10 minutes.</p>
                     </div>
 
                     <!-- Password Field with Toggle Visibility -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider">Password *</label>
+                            <label for="passInput" class="block text-sm font-semibold text-[#3f4a3a]">Password *</label>
                             <a href="#" id="forgotPassLink" class="text-[11px] font-bold text-[#45671d] hover:underline">Forgot password?</a>
                         </div>
                         <div class="relative">
-                            <input type="password" id="passInput" required placeholder="••••••••" class="w-full pl-4 pr-11 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
-                            <button type="button" id="togglePassBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-ink focus:outline-none transition-colors" title="Toggle password visibility">
+                            <input type="password" id="passInput" autocomplete="current-password" required placeholder="••••••••" class="w-full pl-4 pr-11 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
+                            <button type="button" id="togglePassBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-ink focus:outline-none transition-colors" title="Show password" aria-label="Show password">
                                 <i class="fa-regular fa-eye text-xs"></i>
                             </button>
                         </div>
@@ -228,49 +175,50 @@
 
                     <!-- Real-Time Password Rule Checklist (Visible during signup) -->
                     <div id="passwordRulesCard" class="hidden p-3.5 bg-slate-50 border border-brand-line rounded-2xl space-y-1.5 text-xs">
-                        <p class="font-extrabold text-slate-700 text-[10px] uppercase tracking-wider mb-1">Password Security Rules</p>
+                        <p class="font-bold text-slate-700 text-sm mb-1">Your password needs</p>
                         <div id="rule-len" class="flex items-center gap-2 text-slate-400 font-medium">
                             <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> At least 8 characters
                         </div>
                         <div id="rule-case" class="flex items-center gap-2 text-slate-400 font-medium">
-                            <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> Mixed case (upper & lower)
+                            <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> Upper and lower case letters
                         </div>
                         <div id="rule-num" class="flex items-center gap-2 text-slate-400 font-medium">
-                            <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> At least 1 number (0-9)
+                            <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> At least 1 number
                         </div>
                         <div id="rule-sym" class="flex items-center gap-2 text-slate-400 font-medium">
-                            <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> At least 1 special symbol (!@#$%^&*)
+                            <i class="fa-solid fa-circle text-[6px] text-slate-300"></i> At least 1 symbol, like ! or #
                         </div>
                     </div>
 
                     <!-- Confirm Password Field (Visible during signup) -->
                     <div id="confirmPassGroup" class="hidden">
                         <div class="flex justify-between items-center mb-1">
-                            <label class="block text-[11px] font-bold text-brand-muted uppercase tracking-wider">Confirm Password *</label>
+                            <label for="confirmPassInput" class="block text-sm font-semibold text-[#3f4a3a]">Confirm password *</label>
                             <span id="confirmPassMsg" class="text-[10px] font-bold text-rose-500 hidden">Passwords don't match</span>
                         </div>
                         <div class="relative">
-                            <input type="password" id="confirmPassInput" placeholder="••••••••" class="w-full pl-4 pr-11 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
-                            <button type="button" id="toggleConfirmPassBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-ink focus:outline-none transition-colors" title="Toggle password visibility">
+                            <input type="password" id="confirmPassInput" autocomplete="new-password" placeholder="••••••••" class="w-full pl-4 pr-11 py-3 rounded-xl bg-[#fbf9f6] border border-brand-line text-xs font-semibold focus:outline-none focus:border-[#45671d] focus:ring-2 focus:ring-[#45671d]/20 transition-all">
+                            <button type="button" id="toggleConfirmPassBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-ink focus:outline-none transition-colors" title="Show password" aria-label="Show password">
                                 <i class="fa-regular fa-eye text-xs"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- Submit Button -->
-                    <button type="submit" id="ctaBtn" class="w-full py-3.5 rounded-2xl bg-[#45671d] hover:bg-[#324c14] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-2 cursor-pointer mt-3">
+                    <button type="submit" id="ctaBtn" class="w-full py-3.5 rounded-xl bg-[#45671d] hover:bg-[#324c14] text-white font-bold text-base transition-all flex items-center justify-center gap-2 cursor-pointer mt-3">
                         <span id="ctaText">LOG IN →</span>
                     </button>
                 </form>
 
                 <div class="pt-2 text-center border-t border-[#f5efe6]">
-                    <a href="landing.html" class="text-xs font-extrabold text-brand-muted hover:text-brand-ink transition-colors">← Back to Homepage</a>
+                    <a href="landing.html" class="text-sm font-semibold text-[#5c6857] hover:text-brand-ink transition-colors"><i class="fa-solid fa-arrow-left text-xs mr-1" aria-hidden="true"></i> Back to home</a>
                 </div>
             </div>
         </div>
     </main>
 
     <script src="auth.js"></script>
+    <script src="a11y-fixes.js"></script>
     <script>
         const tabLogin = document.getElementById('tabLogin');
         const tabSignup = document.getElementById('tabSignup');

@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             passwordRulesCard.classList.remove('hidden');
             authTitle.textContent = 'Join KibbleGuard';
             authSub.textContent = 'Set up your profile and evaluate ingredients.';
-            ctaText.textContent = 'Create Account';
+            ctaText.textContent = 'Create account';
         } else {
             tabLogin.className = 'py-2 text-xs font-bold rounded-lg bg-white text-brand-teal shadow-sm transition-all';
             tabSignup.className = 'py-2 text-xs font-bold rounded-lg text-brand-muted hover:text-brand-ink transition-all';
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             passwordRulesCard.classList.add('hidden');
             authTitle.textContent = 'Welcome back';
             authSub.textContent = 'Access your scans and the ingredient database.';
-            ctaText.textContent = 'Log In';
+            ctaText.textContent = 'Log in';
         }
     }
 
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
             verificationCodeGroup.classList.add('hidden');
             verificationCodeInput.required = false;
             verificationCodeInput.value = '';
-            ctaText.textContent = 'Create Account';
+            ctaText.textContent = 'Create account';
         }
         if (currentMode !== 'signup') return;
         const result = validateEmail(emailInput.value.trim());
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Login Action
         if (currentMode === 'login') {
             ctaBtn.disabled = true;
-            ctaText.textContent = 'Verifying...';
+            ctaText.textContent = 'Checking…';
 
             try {
                 const response = await fetch('/api/login', {
@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert('Cannot connect to server. Is node server.js running?');
             } finally {
                 ctaBtn.disabled = false;
-                ctaText.textContent = 'Log In';
+                ctaText.textContent = 'Log in';
             }
             return;
         }
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const species = speciesInput.value;
         try {
             if (!verificationCodeSent) {
-                ctaText.textContent = 'Sending Code...';
+                ctaText.textContent = 'Sending code…';
                 const codeResponse = await fetch('/api/auth/send-code', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 verificationCodeGroup.classList.remove('hidden');
                 verificationCodeInput.required = true;
                 verificationCodeInput.focus();
-                ctaText.textContent = 'Verify & Create Account';
+                ctaText.textContent = 'Verify and create account';
                 alert('A 6-digit verification code has been sent to ' + email + '.');
                 return;
             }
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            ctaText.textContent = 'Verifying...';
+            ctaText.textContent = 'Checking…';
             const response = await fetch('/api/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Database connection error during registration.');
         } finally {
             ctaBtn.disabled = false;
-            ctaText.textContent = verificationCodeSent ? 'Verify & Create Account' : 'Create Account';
+            ctaText.textContent = verificationCodeSent ? 'Verify and create account' : 'Create account';
         }
     });
 

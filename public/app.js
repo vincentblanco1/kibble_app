@@ -633,8 +633,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebarLoc = document.getElementById('sidebarUserLoc');
   if (sidebarLoc) {
     loadPets().then(function (pets) {
-      const city = String(sidebarLoc.textContent).split('•')[0].trim() || 'Las Piñas City';
-      sidebarLoc.textContent = city + ' • ' + pets.length + (pets.length === 1 ? ' Pet' : ' Pets');
+      const locParts = String(sidebarLoc.textContent).split('•');
+      const city = locParts.length > 1 ? locParts[0].trim() : '';
+      sidebarLoc.textContent = (city ? city + ' • ' : '') + pets.length + (pets.length === 1 ? ' pet' : ' pets');
     }).catch(function () {});
   }
 
@@ -647,7 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const STYLES = {
       caution: { edge: 'border-l-amber-600 hover:border-amber-700', ring: 'border-amber-600 text-amber-700', pill: 'bg-amber-100 text-amber-800', word: 'Caution', text: 'text-amber-800' },
       safe: { edge: 'border-l-emerald-600 hover:border-emerald-700', ring: 'border-emerald-600 text-emerald-700', pill: 'bg-emerald-100 text-emerald-800', word: 'Safe', text: 'text-emerald-700' },
-      lethal: { edge: 'border-l-red-600 hover:border-red-700', ring: 'border-red-600 text-red-700', pill: 'bg-red-100 text-red-800', word: 'Lethal', text: 'text-red-700' },
+      lethal: { edge: 'border-l-red-600 hover:border-red-700', ring: 'border-red-600 text-red-700', pill: 'bg-red-100 text-red-800', word: 'Toxic', text: 'text-red-700' },
       allergy: { edge: 'border-l-purple-600 hover:border-purple-700', ring: 'border-purple-600 text-purple-700', pill: 'bg-purple-100 text-purple-800', word: 'Allergy', text: 'text-purple-700' }
     };
     const historyRecord = function (r) {
@@ -661,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '<div><span class="font-mono font-black text-xs text-[#182811] block">#KG-' + esc(r.id) + '</span>' +
               '<span class="text-[10px] text-[#788673] font-medium">' + esc(fmtDate(r.createdAt)) + ' • ' + esc(fmtTime(r.createdAt)) + '</span></div>' +
             '<div><strong class="text-sm font-extrabold text-[#182811] block">' + esc(r.productName || 'Pet Food Scan') + '</strong>' +
-              '<span class="text-[11px] text-[#788673]">' + esc(r.tokens || 0) + ' extracted tokens' + (r.petName ? ' • ' + esc(r.petName) : '') + '</span></div>' +
+              '<span class="text-[11px] text-[#788673]">' + esc(r.tokens || 0) + ' ingredients' + (r.petName ? ' • ' + esc(r.petName) : '') + '</span></div>' +
             '<div class="flex items-center gap-2.5">' +
               '<div class="w-9 h-9 rounded-full border-2 ' + st.ring.split(' ')[0] + ' bg-white flex items-center justify-center shrink-0 shadow-2xs font-black text-xs ' + st.ring.split(' ')[1] + '">' + pad2(riskOf(r)) + '</div>' +
               '<span class="px-2.5 py-0.5 rounded-full ' + st.pill + ' text-[9.5px] font-black uppercase">' + st.word + '</span></div>' +
@@ -734,10 +735,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const stats = document.querySelectorAll('main .grid.grid-cols-2 strong');
     const countSpan = Array.prototype.slice.call(document.querySelectorAll('header span')).filter(function (s) { return /AUDITED/i.test(s.textContent); })[0];
     const M = {
-      caution: { edge: 'border-l-[#ff9800]', pill: 'bg-orange-100 text-[#b45309]', word: 'CAUTION' },
-      safe: { edge: 'border-l-[#16a34a]', pill: 'bg-emerald-100 text-emerald-800', word: 'SAFE' },
-      lethal: { edge: 'border-l-red-600', pill: 'bg-red-100 text-red-700', word: 'LETHAL' },
-      allergy: { edge: 'border-l-purple-600', pill: 'bg-purple-100 text-purple-700', word: 'ALLERGY' }
+      caution: { edge: 'border-l-[#ff9800]', pill: 'bg-orange-100 text-[#b45309]', word: 'Caution' },
+      safe: { edge: 'border-l-[#16a34a]', pill: 'bg-emerald-100 text-emerald-800', word: 'Safe' },
+      lethal: { edge: 'border-l-red-600', pill: 'bg-red-100 text-red-700', word: 'Toxic' },
+      allergy: { edge: 'border-l-purple-600', pill: 'bg-purple-100 text-purple-700', word: 'Allergy' }
     };
     // Search box + filter pills -- mirrors desktop history.html's applyFilters(), which
     // mobile never had any wiring for (the pills/search box were entirely missing from
@@ -898,9 +899,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return '' +
               '<div class="p-3 rounded-2xl border ' + st.box + ' flex items-center justify-between gap-3 text-xs">' +
                 '<div class="flex items-center gap-3 min-w-0">' +
-                  '<div class="w-12 h-12 rounded-full border-2 ' + st.ring + ' bg-white flex flex-col items-center justify-center shrink-0 shadow-2xs"><span class="text-xs font-black ' + st.num + ' leading-none">' + pad2(riskOf(r)) + '</span><span class="text-[7.5px] font-extrabold uppercase tracking-tighter ' + st.lab + '">RISK</span></div>' +
+                  '<div class="w-12 h-12 rounded-full border-2 ' + st.ring + ' bg-white flex flex-col items-center justify-center shrink-0 shadow-2xs"><span class="text-xs font-black ' + st.num + ' leading-none">' + pad2(riskOf(r)) + '</span><span class="text-[7.5px] font-extrabold uppercase tracking-tighter ' + st.lab + '">risk</span></div>' +
                   '<div class="space-y-0.5 min-w-0"><strong class="text-[#182811] block font-extrabold text-xs truncate">' + esc(r.productName || 'Pet Food Scan') + '</strong>' +
-                    '<span class="text-[10px] text-[#788673] block truncate">' + esc((r.petName ? r.petName + ' • ' : '') + (r.tokens || 0) + ' tokens parsed') + '</span>' +
+                    '<span class="text-[10px] text-[#788673] block truncate">' + esc((r.petName ? r.petName + ' • ' : '') + (r.tokens || 0) + ' ingredients') + '</span>' +
                     '<span class="text-[10px] font-bold ' + st.note + '">' + esc(note) + '</span></div></div>' +
                 '<a href="' + RESULTS_PAGE + '?batch=KG-' + esc(r.id) + '" class="px-3 py-1.5 rounded-xl bg-white border ' + st.btn + ' text-[#45671d] font-extrabold text-xs hover:bg-[#45671d] hover:text-white transition-all shrink-0">Inspect →</a>' +
               '</div>';
@@ -1047,13 +1048,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       main.innerHTML = pets.map(function(p) {
         var feline = /feline|cat/i.test(String(p.species || ''));
-        var badge = feline ? '<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-black text-[8.5px]">FELINE</span>' : '<span class="px-2 py-0.5 rounded bg-orange-100 text-[#b45309] font-black text-[8.5px]">CANINE</span>';
+        var badge = feline ? '<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-black text-[8.5px]">Cat</span>' : '<span class="px-2 py-0.5 rounded bg-orange-100 text-[#b45309] font-black text-[8.5px]">Dog</span>';
         var pic = p.image_url ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" class="w-10 h-10 rounded-xl object-cover border border-[#ebdcd0]">' : '<span class="text-3xl">' + (feline ? '🐱' : '🐶') + '</span>';
         var sensitivities = String(p.allergies || '').split(',').map(function(t){ return t.trim(); }).filter(Boolean);
         var chips = sensitivities.map(function(t) {
           var severe = /fatal|prohibited|xylitol|hazard/i.test(t);
           return '<span class="px-2 py-0.5 rounded ' + (severe ? 'bg-red-50 border border-red-200 text-red-700' : 'bg-orange-50 border border-orange-200 text-[#b45309]') + ' font-bold text-[9.5px]">' + esc(t) + '</span>';
-        }).join('') || '<span class="text-[10px] text-[#788673] italic">No active contraindications.</span>';
+        }).join('') || '<span class="text-[10px] text-[#788673] italic">No allergies added.</span>';
         var medTags = '';
         if (p.takes_medicine === 'Yes') medTags += '<span class="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-blue-700 font-bold text-[9.5px]">On Medication</span> ';
         if (p.takes_supplements === 'Yes') medTags += '<span class="px-2 py-0.5 rounded bg-green-50 border border-green-200 text-green-700 font-bold text-[9.5px]">Takes Supplements</span> ';
@@ -1068,7 +1069,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '</div>' +
           '</div>' +
           (medTags ? '<div class="flex flex-wrap gap-1">' + medTags + '</div>' : '') +
-          '<div class="p-2.5 bg-[#fbf9f6] rounded-xl border border-[#ebdcd0] text-[11px] space-y-1"><strong class="text-[9px] uppercase font-bold text-[#788673] block">Active Watches:</strong><div class="flex flex-wrap gap-1">' + chips + '</div></div>' +
+          '<div class="p-2.5 bg-[#fbf9f6] rounded-xl border border-[#ebdcd0] text-[11px] space-y-1"><strong class="text-[9px] uppercase font-bold text-[#788673] block">Allergies</strong><div class="flex flex-wrap gap-1">' + chips + '</div></div>' +
           '<a href="' + RESULTS_PAGE + '?pet=' + encodeURIComponent(p.id) + '" class="block w-full py-2 text-center bg-[#45671d]/10 text-[#45671d] font-black rounded-xl text-xs"><i class="fa-solid fa-camera mr-1"></i> Scan for ' + esc(p.name) + '</a>' +
         '</div>';
       }).join('');

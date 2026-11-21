@@ -13,18 +13,24 @@
 
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-[#ebdcd0] flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="Logo" class="w-7 h-7">
-      <h1 class="text-sm font-black text-[#182811]">Pet Profiles</h1>
+      <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="" width="28" height="28" class="w-7 h-7">
+      <h1 class="text-base font-extrabold text-[#182811]">My pets</h1>
     </div>
     <div class="flex items-center gap-2">
-      <span id="mobilePetCount" class="text-[10px] font-extrabold text-[#45671d]">— REGISTERED</span>
-      <button id="mobileAddPetBtn" class="w-7 h-7 rounded-full bg-[#45671d] flex items-center justify-center text-xs text-white shadow">
-        <i class="fa-solid fa-plus"></i>
+      <span id="mobilePetCount" class="hidden">— registered</span>
+      <button id="mobileAddPetBtn" aria-label="Add a pet" class="h-9 px-3 rounded-full bg-[#45671d] flex items-center justify-center gap-1.5 text-sm font-semibold text-white">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add
       </button>
+      <a href="mobile-notifications.html" class="kg-hdr-btn" aria-label="Notifications" title="Notifications">
+        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+      </a>
+      <a href="mobile-profile.html" class="kg-hdr-btn" aria-label="Your profile" title="Your profile">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+      </a>
     </div>
   </header>
 
-  <main id="mobilePetsMain" class="p-4 space-y-3">
+  <main id="mobilePetsMain" data-paginate="5" data-paginate-label="pets" class="p-4 space-y-3">
     <!-- Pet cards injected by app.js -->
   </main>
 
@@ -35,8 +41,8 @@
   <div id="mobileAddPetModal" class="fixed inset-0 z-[60] hidden flex items-end justify-center bg-black/40" style="display:none;">
     <div class="bg-white w-full max-w-md rounded-t-3xl p-5 pb-28 overflow-y-auto max-h-[90vh]" style="-webkit-overflow-scrolling:touch; overscroll-behavior:contain;">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="mobileModalTitle" class="text-sm font-black text-[#182811]">Add Pet</h2>
-        <button id="mobileClosePetModal" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811]">
+        <h2 id="mobileModalTitle" class="text-lg font-extrabold text-[#182811]">Add Pet</h2>
+        <button id="mobileClosePetModal" aria-label="Close" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811]">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -46,13 +52,13 @@
         <div class="p-3 rounded-2xl bg-[#fbf9f6] border border-[#ebdcd0] flex items-center gap-3">
           <div id="petPhotoPreviewContainer" class="w-14 h-14 rounded-2xl bg-white border-2 border-dashed border-[#ebdcd0] flex items-center justify-center text-xl overflow-hidden shrink-0 shadow-inner">
             <span id="previewEmojiFallback">🐶</span>
-            <img id="petPhotoPreviewImg" src="" alt="Preview" class="w-full h-full object-cover hidden">
+            <img id="petPhotoPreviewImg" src="" alt="Pet photo preview" class="w-full h-full object-cover hidden">
           </div>
           <div class="flex-1 space-y-1">
-            <span class="font-bold text-[#182811] block text-[11px]">Companion Picture</span>
+            <span class="font-bold text-[#182811] block text-sm">Photo (optional)</span>
             <div class="flex items-center gap-2">
               <label for="petImageFileInput" class="px-2.5 py-1 bg-white border border-[#ebdcd0] text-[#182811] rounded-lg font-bold text-[10px] cursor-pointer shadow-2xs flex items-center gap-1">
-                <i class="fa-solid fa-arrow-up-from-bracket text-[9px]"></i> Choose Photo
+                <i class="fa-solid fa-arrow-up-from-bracket text-xs" aria-hidden="true"></i> Choose photo
               </label>
               <input type="file" id="petImageFileInput" accept="image/*" class="hidden">
               <button type="button" id="removePhotoBtn" class="text-[10px] text-red-600 hover:underline hidden font-semibold">Remove</button>
@@ -61,12 +67,12 @@
         </div>
         <!-- Pet Name -->
         <div>
-          <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Pet's Name *</label>
+          <label for="mPetNameInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Name *</label>
           <input type="text" id="mPetNameInput" placeholder="e.g. Luna" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
         </div>
         <!-- Species -->
         <div>
-          <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Species *</label>
+          <label for="mPetSpeciesInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Species *</label>
           <select id="mPetSpeciesInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
             <option value="Canine">Canine (Dog)</option>
             <option value="Feline">Feline (Cat)</option>
@@ -74,13 +80,13 @@
         </div>
         <!-- Breed -->
         <div>
-          <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Breed</label>
+          <label for="mPetBreedInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Breed</label>
           <input type="text" id="mPetBreedInput" placeholder="e.g. Labrador Retriever" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
         </div>
         <!-- Gender & Weight -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Gender</label>
+            <label for="mPetGenderInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Sex</label>
             <select id="mPetGenderInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
               <option value="Neutered Male">Neutered Male</option>
               <option value="Intact Male">Intact Male</option>
@@ -89,18 +95,18 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Weight (kg)</label>
+            <label for="mPetWeightInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Weight (kg)</label>
             <input type="number" id="mPetWeightInput" placeholder="e.g. 5.2" step="0.1" min="0" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
           </div>
         </div>
         <!-- Birthdate & Life Stage -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Birthdate</label>
+            <label for="mPetBirthdateInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Birth date</label>
             <input type="date" id="mPetBirthdateInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Life Stage</label>
+            <label for="mPetAgeInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Age</label>
             <select id="mPetAgeInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
               <option value="Puppy/Kitten">Puppy/Kitten</option>
               <option value="Junior">Junior</option>
@@ -113,7 +119,7 @@
         <!-- Vaccine & Deworming -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Vaccine Status</label>
+            <label for="mPetVaccineInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Vaccines</label>
             <select id="mPetVaccineInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
               <option value="Up to Date">Up to Date</option>
               <option value="Due for Booster">Due for Booster</option>
@@ -121,26 +127,26 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Last Deworming</label>
+            <label for="mPetDewormingInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Last deworming</label>
             <input type="date" id="mPetDewormingInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
           </div>
         </div>
         <!-- Sensitivities -->
         <div>
-          <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Sensitivities / Allergies</label>
+          <label for="mPetSensitivitiesInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Allergies or ingredients to avoid</label>
           <input type="text" id="mPetSensitivitiesInput" placeholder="e.g. Chicken, BHA/BHT" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
         </div>
         <!-- Medicine & Supplements -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Takes Medicine?</label>
+            <label for="mPetMedicineInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Takes medicine?</label>
             <select id="mPetMedicineInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
               <option value="No">No</option>
               <option value="Yes">Yes</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Takes Supplements?</label>
+            <label for="mPetSupplementsInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Takes supplements?</label>
             <select id="mPetSupplementsInput" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
               <option value="No">No</option>
               <option value="Yes">Yes</option>
@@ -149,11 +155,11 @@
         </div>
         <!-- Medical Conditions -->
         <div>
-          <label class="block text-[11px] font-bold text-[#788673] uppercase tracking-wider mb-1">Pre-existing Medical Conditions</label>
+          <label for="mPetMedicalConditionsInput" class="block text-sm font-semibold text-[#3f4a3a] mb-1">Medical conditions</label>
           <select id="mPetMedicalConditionsInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] text-xs font-semibold focus:outline-none focus:border-[#45671d]">
             <option value="None">None</option>
           </select>
-          <p class="text-[10px] text-[#788673] mt-1">Options update based on species.</p>
+          <p class="text-xs text-[#788673] mt-1">The list changes for dogs and cats.</p>
         </div>
         <!-- Submit -->
         <button type="submit" class="w-full py-3 bg-[#45671d] hover:bg-[#324c14] text-white font-black rounded-xl text-sm transition-all">
@@ -164,31 +170,33 @@
   </div>
 
   <!-- Floating Center Elevated Dock (Option 03/06) -->
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Main">
     <a href="mobile-index.html" class="mobile-nav-item">
       <i class="fa-solid fa-shapes"></i>
-      <span>Overview</span>
+      <span>Home</span>
     </a>
     <a href="mobile-wiki.html" class="mobile-nav-item">
       <i class="fa-solid fa-book-medical"></i>
       <span>Wiki</span>
     </a>
-    <a href="mobile-results.html" class="scan-fab-container">
+    <a href="mobile-results.html" class="scan-fab-container" aria-label="Scan and check food">
       <div class="scan-fab-bubble">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
       </div>
       <span class="scan-fab-label">Scan</span>
     </a>
     <a href="mobile-history.html" class="mobile-nav-item">
       <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Logs</span>
+      <span>History</span>
     </a>
-    <a href="mobile-pets.html" class="mobile-nav-item active">
+    <a href="mobile-pets.html" class="mobile-nav-item active" aria-current="page">
       <i class="fa-solid fa-paw"></i>
       <span>Pets</span>
     </a>
   </nav>
 
   <script src="app.js"></script>
+  <script src="pagination.js"></script>
+  <script src="a11y-fixes.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
   --brand-forest: #45671d;
@@ -37,21 +37,13 @@ body:has(.app-sidebar) {
 /* Ambient Canvas Grid */
 .botanical-canvas {
   background-color: var(--color-surface);
-  background-image: 
-    radial-gradient(circle at 12% 18%, rgba(69, 103, 29, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 88% 20%, rgba(255, 152, 0, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.06) 0%, transparent 45%),
-    linear-gradient(to right, rgba(69, 103, 29, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(69, 103, 29, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
 /* Sidebar & Collapse Transitions */
 aside.app-sidebar {
   width: 256px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 239, 230, 0.98) 100%);
-  backdrop-filter: blur(20px);
-  border-right: 1.2px solid var(--color-sand);
+  background: #ffffff;
+  border-right: 1px solid var(--color-sand);
   flex-shrink: 0;
   position: sticky;
   top: 0;
@@ -125,7 +117,7 @@ aside.app-sidebar.collapsed .user-profile-badge {
 }
 
 .brand-left h2 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 800;
   color: var(--color-ink);
   line-height: 1.1;
@@ -167,11 +159,11 @@ nav.sidebar-nav a {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8.5px 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-muted);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--kg-text-2, #3f4a3a);
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -183,14 +175,13 @@ nav.sidebar-nav a i {
 }
 
 nav.sidebar-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: #f3efe8;
   color: var(--color-ink);
 }
 
 nav.sidebar-nav a.active {
   background-color: var(--brand-forest) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(69, 103, 29, 0.2);
 }
 
 nav.sidebar-nav a.active i {
@@ -215,11 +206,9 @@ nav.sidebar-nav a.active i {
 }
 
 .habitat-header span {
-  font-size: 8.5px;
-  font-weight: 800;
-  color: #4caf50;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a7d98a;
 }
 
 canvas#habitatCanvas {
@@ -240,23 +229,22 @@ canvas#habitatCanvas {
 }
 
 .habitat-actions button {
-  padding: 6px 4px;
+  padding: 7px 4px;
   border-radius: 8px;
-  font-size: 9.5px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 button.btn-treat {
-  background-color: #4caf50;
+  background-color: #2e7d32; /* was #4caf50: white text was 2.8:1, now 5.1:1 */
   color: #ffffff;
 }
 
 button.btn-treat:hover {
-  background-color: #3d9140;
+  background-color: #256628;
 }
 
 button.btn-switch {
@@ -300,26 +288,24 @@ button.btn-switch:hover {
   justify-content: center;
   font-size: 11px;
   font-weight: 800;
-  color: #45671d;
+  color: #2f4a13; /* was #45671d: 4.2:1 on the sand circle, now 6.4:1 */
   flex-shrink: 0;
 }
 
 .user-info p.name {
-  font-size: 11px;
+  font-size: 0.8125rem;
   font-weight: 800;
   color: var(--color-ink);
   line-height: 1.2;
 }
 
+/* The "verified owner" role label is redundant next to the user's name. */
 .user-info p.role {
-  font-size: 8.5px;
-  font-weight: 700;
-  color: var(--brand-forest);
-  text-transform: uppercase;
+  display: none;
 }
 
 .user-info p.loc {
-  font-size: 8.5px;
+  font-size: 0.75rem;
   color: var(--color-muted);
 }
 
@@ -339,9 +325,12 @@ main.main-viewport {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tactile-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(35, 56, 26, 0.08);
+/* Only cards you can click react to hover; static cards stay still. */
+a.tactile-card:hover,
+.tactile-card[onclick]:hover,
+.tactile-card.cursor-pointer:hover {
+  border-color: #c9d6b6;
+  box-shadow: 0 6px 18px -6px rgba(35, 56, 26, 0.12);
 }
 
 .tactile-card h3 {
@@ -413,11 +402,10 @@ table.audit-table tr:hover {
   100% { transform: scale(1); }
 }
 
-.btn-snap-photo {
-  animation: snap-pulse 2s infinite ease-in-out;
-}
+/* The pulse used to run forever; it no longer runs at all (it competed with the result). */
 
-/* Custom Scrollbars */
+/* Custom Scrollbars: standard properties, with the -webkit- rules as a fallback */
+html { scrollbar-width: thin; scrollbar-color: var(--color-sand) transparent; }
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -448,15 +436,11 @@ body.dark-theme {
 
 body.dark-theme .botanical-canvas {
   background-color: #121417 !important;
-  background-image: 
-    radial-gradient(circle at 12% 18%, rgba(69, 103, 29, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 88% 20%, rgba(255, 152, 0, 0.12) 0%, transparent 40%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+  background-image: none !important;
 }
 
 body.dark-theme aside.app-sidebar {
-  background: linear-gradient(180deg, #181b20 0%, #131519 100%) !important;
+  background: #16191e !important;
   border-right-color: #262a33 !important;
 }
 
@@ -565,7 +549,6 @@ body.dark-theme .mobile-nav-item.active i {
 
 .ticker-track {
   display: inline-flex;
-  animation: ticker-slide 28s linear infinite;
 }
 
 .ticker-track:hover {
@@ -583,13 +566,7 @@ body.dark-theme .mobile-nav-item.active i {
   50% { transform: translateY(8px); }
 }
 
-.floating-badge-1 {
-  animation: float-soft-1 4.5s ease-in-out infinite;
-}
-
-.floating-badge-2 {
-  animation: float-soft-2 5.2s ease-in-out infinite;
-}
+/* Floating badges no longer bob up and down (decorative motion). */
 
 /* Animated Scanner Laser Sweep Beam */
 @keyframes laser-sweep {
@@ -616,7 +593,9 @@ body.dark-theme .mobile-nav-item.active i {
   box-shadow: 0 0 12px 2px rgba(76, 175, 80, 0.7);
   z-index: 15;
   pointer-events: none;
-  animation: laser-sweep 2.8s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: laser-sweep 2.8s ease-in-out infinite;
+  }
 }
 
 /* --- LIVE OCR VIEWPORT SCANNING LASER --- */
@@ -646,7 +625,9 @@ body.dark-theme .mobile-nav-item.active i {
   box-shadow: 0 0 12px 2px rgba(76, 175, 80, 0.75), 0 0 4px 1px #4caf50;
   z-index: 25;
   pointer-events: none;
-  animation: laser-sweep 2.4s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: laser-sweep 2.4s ease-in-out infinite alternate;
+  }
 }
 
 /* ==================== FEATURE 1: SLIDE-OVER FINDING DRAWER ==================== */
@@ -726,3 +707,763 @@ body.dark-theme .mobile-nav-item.active i {
     line-height: 1.35;
   }
 }
+/* ======================================================================
+   KIBBLEGUARD DESIGN SYSTEM  (UI cleanup, Nov 2026)
+   One place for colour, type, radius and spacing decisions. These rules
+   restyle existing markup (including markup the JS renders) without
+   renaming any id, class, data-* attribute or form field the JS uses.
+   Selectors are prefixed with `html` so they win over the Tailwind CDN
+   stylesheet, which is injected after this file.
+   ====================================================================== */
+:root {
+  --kg-primary: #45671d;
+  --kg-primary-hover: #324c14;
+  --kg-primary-soft: #eef3e6;
+  --kg-accent: #F2C14E;          /* butter yellow: the 10% accent, reserved for "start a scan" inside the app */
+  --kg-accent-hover: #E6B23C;
+  --kg-on-accent: #182811;       /* dark text on yellow (about 11:1 contrast) */
+  --kg-ink: #182811;
+  --kg-text-2: #3f4a3a;
+  --kg-muted: #5c6857;           /* was #788673 (3.6:1); now 5.6:1 on white */
+  --kg-line: #e6ddd2;
+  --kg-surface: #fbf9f6;
+  --kg-card: #ffffff;
+  --kg-r-card: 16px;
+  --kg-r-control: 10px;
+  --kg-r-chip: 6px;
+  --kg-shadow: 0 1px 2px rgba(24, 40, 17, 0.04), 0 4px 16px -8px rgba(24, 40, 17, 0.10);
+  --color-muted: var(--kg-muted);
+  color-scheme: light;
+}
+body.dark-theme {
+  --kg-muted: #a3adb8;
+  --kg-line: #2d333f;
+  --kg-primary-soft: #1f2a17;
+  color-scheme: dark;
+}
+
+/* ---------- Type ---------- */
+html body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+html h1, html h2, html h3, html h4, html .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+html h1, html h2 { font-weight: 800; letter-spacing: -0.01em; }
+html h1, html h2, html h3, html h4 { text-wrap: balance; }
+html p, html li, html blockquote { text-wrap: pretty; }
+
+/* No ALL-CAPS labels or wide letter-spacing: sentence case reads faster. */
+html .uppercase { text-transform: none; }
+html .tracking-wide, html .tracking-wider, html .tracking-widest { letter-spacing: normal; }
+html .tracking-tight, html .tracking-tighter { letter-spacing: -0.01em; }
+
+/* Minimum readable sizes (rem, so they follow the user's font setting). */
+html .text-\[8px\], html .text-\[8\.5px\], html .text-\[9px\], html .text-\[9\.5px\],
+html .text-\[10px\], html .text-\[10\.5px\] { font-size: 0.75rem; line-height: 1.4; }
+html .text-\[11px\], html .text-\[11\.5px\] { font-size: 0.8125rem; line-height: 1.45; }
+html .tactile-card p { font-size: 0.8125rem; line-height: 1.5; }
+html .tactile-card h3 { font-size: 0.9375rem; font-weight: 700; }
+
+/* Monospace only for real codes; everything else uses tabular figures. */
+html .font-mono {
+  font-family: inherit;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+html .text-xl, html .text-2xl, html .text-3xl, html .text-4xl, html td,
+html .tabular-nums, html [id$="Count"], html [id$="Stat"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Colour & contrast ---------- */
+html .text-\[\#788673\] { color: var(--kg-muted); }
+html .text-slate-400 { color: #64748b; }
+html .text-slate-300 { color: #8a94a3; }
+html input::placeholder, html textarea::placeholder { color: #7a8475; opacity: 1; }
+html .text-\[\#ebdcd0\] { color: #8a94a3; }
+
+/* Highlighter marks on headline words are decoration, not emphasis. */
+html .highlight-yellow, html .highlight-sage {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
+/* Decorative blurred colour blobs behind sections. */
+html .absolute.blur-3xl, html .absolute.blur-2xl, html .absolute.blur-xl { display: none; }
+
+/* ---------- Shape: one radius scale ---------- */
+html .rounded-3xl, html .rounded-\[32px\], html .rounded-\[36px\], html .rounded-\[40px\] {
+  border-radius: var(--kg-r-card);
+}
+html .rounded-2xl { border-radius: 12px; }
+html .rounded-xl { border-radius: var(--kg-r-control); }
+html .tactile-card {
+  border-radius: var(--kg-r-card);
+  border: 1px solid var(--kg-line);
+  box-shadow: var(--kg-shadow);
+}
+/* Nested boxes inside a card use the smaller radius (inner = outer - padding). */
+html .tactile-card .rounded-2xl, html .tactile-card .rounded-3xl { border-radius: var(--kg-r-control); }
+
+/* ---------- Interaction feedback ---------- */
+html :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--kg-primary);
+  outline-offset: 2px;
+}
+html :where(a, button, [role="button"]) {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html :where(button, a[class*="bg-"]):active:not(:disabled) {
+    transform: scale(0.98);
+    transition: transform 0.08s ease;
+  }
+}
+html button:disabled, html button[aria-busy="true"] { cursor: progress; opacity: 0.7; }
+
+/* Loading skeletons (the pages' existing animate-pulse placeholders) only pulse when motion is welcome. */
+@media (prefers-reduced-motion: reduce) {
+  html .animate-pulse { animation-duration: 3s; }
+}
+
+/* Text never overflows its box at large font sizes. */
+html :where(h1, h2, h3, p, td, li) { overflow-wrap: break-word; }
+
+/* ---------- Windows high-contrast ---------- */
+@media (forced-colors: active) {
+  html .tactile-card, html .user-profile-badge { border: 1px solid CanvasText; }
+  html nav.sidebar-nav a.active { outline: 2px solid Highlight; }
+}
+
+/* ---------- Dark theme parity for the new tokens ---------- */
+body.dark-theme .text-\[\#788673\] { color: var(--kg-muted); }
+body.dark-theme .tactile-card { box-shadow: none; }
+
+/* One consistent icon-button shape for the notification bell on every page. */
+html #notificationBellBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--kg-r-control);
+  background-color: #ffffff;
+  border-color: var(--kg-line);
+  box-shadow: none;
+}
+body.dark-theme #notificationBellBtn { background-color: #1c2026; }
+html #notificationBadge { font-size: 0.6875rem; }
+
+/* Form fields: readable text in every input (the markup often uses 10-12px). */
+html :is(input, select, textarea):is(.text-xs, .text-\[10px\], .text-\[10\.5px\], .text-\[11px\]) {
+  font-size: 0.875rem;
+}
+
+/* ======================================================================
+   DARK THEME (body.dark-theme, toggled in Settings)
+   The original dark theme only recoloured cards, so dark-green text and
+   light tinted boxes stayed as-is and became unreadable. These rules remap
+   the hard-coded light-theme colours used across the markup and the
+   JS-rendered cards.
+   ====================================================================== */
+body.dark-theme {
+  --dk-surface: #1c2026;
+  --dk-surface-2: #232830;
+  --dk-line: #2f3540;
+}
+/* Text */
+body.dark-theme :is(.text-\[\#182811\], .text-brand-ink, .text-slate-900, .text-slate-800, .text-slate-700) { color: #eef2f6; }
+body.dark-theme :is(.text-slate-600, .text-\[\#3f4a3a\], .text-\[\#586754\], .text-\[\#5c6857\]) { color: #c3cbd4; }
+body.dark-theme :is(.text-\[\#788673\], .text-slate-500, .text-slate-400, .text-brand-muted) { color: #9aa5b1; }
+body.dark-theme :is(.text-\[\#45671d\], .text-\[\#324c14\]) { color: #a6d36e; }
+body.dark-theme :is(.text-red-700, .text-red-800, .text-red-900, .text-red-600) { color: #fca5a5; }
+body.dark-theme :is(.text-emerald-700, .text-emerald-800, .text-emerald-900, .text-\[\#15803d\], .text-\[\#16a34a\]) { color: #6ee7b7; }
+body.dark-theme :is(.text-amber-700, .text-amber-800, .text-\[\#b45309\], .text-\[\#8c633a\]) { color: #fcd34d; }
+body.dark-theme :is(.text-purple-700, .text-purple-800, .text-\[\#7e22ce\], .text-\[\#9333ea\]) { color: #d8b4fe; }
+/* Surfaces */
+body.dark-theme :is(.bg-white, .bg-\[\#fbf9f6\], .bg-brand-canvas, .bg-\[\#f8f5ee\], .bg-\[\#f3efe8\], .bg-slate-50, .bg-slate-100, .bg-\[\#fffaf0\], .bg-\[\#fffdfa\]) { background-color: var(--dk-surface); }
+body.dark-theme :is(.bg-\[\#fbf9f6\]\/50) { background-color: var(--dk-surface); }
+body.dark-theme :is(.bg-red-50, .bg-red-50\/40, .bg-red-50\/50, .bg-red-50\/60, .bg-red-50\/70) { background-color: rgba(248, 113, 113, 0.12); }
+body.dark-theme :is(.bg-emerald-50, .bg-emerald-50\/30, .bg-emerald-50\/50, .bg-emerald-50\/70, .bg-\[\#e2f4ed\]\/50, .bg-\[\#f3f7ee\], .bg-\[\#f4f7ee\], .bg-\[\#f4f8ee\], .bg-\[\#eef3e6\]) { background-color: rgba(110, 231, 183, 0.10); }
+body.dark-theme :is(.bg-amber-50, .bg-amber-50\/30, .bg-amber-50\/40, .bg-orange-50, .bg-\[\#fef9ec\], .bg-\[\#fff8ed\]) { background-color: rgba(252, 211, 77, 0.10); }
+body.dark-theme :is(.bg-purple-50, .bg-purple-50\/40, .bg-\[\#f4effa\]) { background-color: rgba(216, 180, 254, 0.10); }
+/* Lines */
+body.dark-theme :is(.border-\[\#ebdcd0\], .border-\[\#e6ddd2\], .border-\[\#d9cfc3\], .border-\[\#f5efe6\], .border-\[\#f0e9df\], .border-brand-line, .border-slate-200, .border-slate-300) { border-color: var(--dk-line); }
+body.dark-theme :is(.border-red-100, .border-red-200) { border-color: rgba(248, 113, 113, 0.35); }
+body.dark-theme :is(.border-emerald-200, .border-emerald-100) { border-color: rgba(110, 231, 183, 0.30); }
+body.dark-theme :is(.border-amber-200, .border-orange-200) { border-color: rgba(252, 211, 77, 0.30); }
+body.dark-theme :is(.border-purple-200) { border-color: rgba(216, 180, 254, 0.30); }
+/* The dark "scan a label" callout keeps its own dark green. */
+body.dark-theme .bg-\[\#182811\] { background-color: #23361a; }
+/* Status chips (100-level tints) stay light with dark text: readable on dark. */
+body.dark-theme :is(.bg-red-100, .bg-emerald-100, .bg-amber-100, .bg-orange-100, .bg-purple-100) :is(*), 
+body.dark-theme :is(.bg-red-100, .bg-emerald-100, .bg-amber-100, .bg-orange-100, .bg-purple-100) { color: #1f2a17; }
+body.dark-theme main.main-viewport, body.dark-theme main { color: #eef2f6; }
+body.dark-theme :is(input, select, textarea)::placeholder { color: #8893a0; }
+
+/* ======================================================================
+   ACCENT: butter yellow = "start a scan" (app pages only)
+   60% cream, 30% forest green, 10% yellow. These selectors only match
+   the scan actions on the logged-in app pages, so the landing page,
+   public wiki and sign-in pages stay all-green. Don't use the accent on
+   badges or status labels; it must not be confused with amber "Caution".
+   ====================================================================== */
+html a[href="results.html"].bg-\[\#45671d\],                 /* "New scan" in app headers */
+html section[aria-labelledby="scanCalloutTitle"] a,            /* "Start a scan" on the dashboard */
+html a[href="mobile-results.html"].block.rounded-2xl,          /* scan card on the mobile home */
+html .scan-fab-bubble {                                        /* scan button in the mobile nav */
+  background: var(--kg-accent);
+  color: var(--kg-on-accent);
+  border-color: var(--kg-accent);
+}
+html a[href="results.html"].bg-\[\#45671d\]:hover,
+html section[aria-labelledby="scanCalloutTitle"] a:hover,
+html a[href="mobile-results.html"].block.rounded-2xl:active {
+  background: var(--kg-accent-hover);
+}
+html a[href="mobile-results.html"].block.rounded-2xl :is(span, i),
+html .scan-fab-bubble i { color: var(--kg-on-accent) !important; }
+html a[href="mobile-results.html"].block.rounded-2xl span.text-slate-300 { color: #3f4a3a !important; }
+html .scan-fab-container .scan-fab-label { color: #182811; }
+html :is(a[href="results.html"].bg-\[\#45671d\], section[aria-labelledby="scanCalloutTitle"] a, a[href="mobile-results.html"].block.rounded-2xl):focus-visible {
+  outline-color: #182811;
+}
+body.dark-theme :is(a[href="results.html"].bg-\[\#45671d\], section[aria-labelledby="scanCalloutTitle"] a, a[href="mobile-results.html"].block.rounded-2xl, .scan-fab-bubble) {
+  background: var(--kg-accent);
+  color: var(--kg-on-accent);
+}
+body.dark-theme a[href="mobile-results.html"].block.rounded-2xl :is(span, i) { color: var(--kg-on-accent) !important; }
+body.dark-theme .scan-fab-container .scan-fab-label { color: #F2C14E; }
+@media (forced-colors: active) {
+  html .scan-fab-bubble { border: 2px solid ButtonText; }
+}
+body.dark-theme .scan-fab-bubble { box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5), 0 0 0 4px #1c2026; }
+
+/* ======================================================================
+   PAGINATION (pagination.js): one pager used on every long list
+   ====================================================================== */
+@media screen {
+  html .kg-page-hidden { display: none !important; }
+}
+.kg-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+main + .kg-pager { padding: 0 1rem 1rem; }   /* mobile pets: list is <main> itself */
+.kg-pager[hidden] { display: none; }
+.kg-pager-status { font-size: 0.875rem; color: var(--kg-muted); font-variant-numeric: tabular-nums; }
+.kg-pager-controls { display: flex; align-items: center; gap: 0.25rem; }
+.kg-pager-btn {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--kg-r-control);
+  border: 1px solid var(--kg-line);
+  background: #ffffff;
+  color: var(--kg-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.kg-pager-btn:hover:not(:disabled) { border-color: var(--kg-primary); color: var(--kg-primary); }
+.kg-pager-btn[aria-current="page"] { background: var(--kg-primary); border-color: var(--kg-primary); color: #ffffff; }
+.kg-pager-btn:disabled { opacity: 0.4; cursor: default; }
+.kg-pager-btn i { font-size: 0.75rem; }
+.kg-pager-gap { padding: 0 0.25rem; color: var(--kg-muted); }
+.kg-pager-compact { display: none; font-size: 0.875rem; font-weight: 600; padding: 0 0.5rem; font-variant-numeric: tabular-nums; }
+/* Phones: "‹ Page 2 of 5 ›" instead of every page number. */
+@media (max-width: 640px) {
+  .kg-pager { justify-content: center; }
+  .kg-pager-status { width: 100%; text-align: center; }
+  .kg-pager-num, .kg-pager-gap, .kg-pager-word { display: none; }
+  .kg-pager-compact { display: inline; }
+  .kg-pager-btn { min-width: 2.75rem; height: 2.75rem; }
+}
+body.dark-theme .kg-pager-btn { background: #1c2026; color: #eef2f6; border-color: #2f3540; }
+body.dark-theme .kg-pager-btn[aria-current="page"] { background: #45671d; border-color: #45671d; color: #ffffff; }
+body.dark-theme .kg-pager-btn:hover:not(:disabled) { color: #a6d36e; border-color: #a6d36e; }
+@media print { .kg-pager { display: none; } }
+@media (forced-colors: active) { .kg-pager-btn[aria-current="page"] { outline: 2px solid Highlight; } }
+
+/* ======================================================================
+   SCAN RESULTS: grouped ingredient list (results-groups.js)
+   ====================================================================== */
+/* The grouped view has its own counts and grouping, so the old count row
+   and the cycling "Filter" button are hidden (they still exist for results.js). */
+html.kg-findings-grouped #tokenCountsRow,
+html.kg-findings-grouped #filterFindingsBtn { display: none !important; }
+
+.kg-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.25rem; }
+.kg-chip {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  min-height: 2.25rem; padding: 0.25rem 0.75rem;
+  border-radius: 9999px; border: 1px solid var(--kg-line); background: #ffffff;
+  font-size: 0.875rem; font-weight: 600; color: var(--kg-ink); cursor: pointer;
+}
+.kg-chip-num { font-weight: 800; font-variant-numeric: tabular-nums; }
+.kg-chip-toxic   { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+.kg-chip-allergy { border-color: #d8b4fe; color: #7e22ce; background: #faf5ff; }
+.kg-chip-caution { border-color: #fcd34d; color: #92400e; background: #fffbeb; }
+.kg-chip-unrated { border-color: #d1d5db; color: #4b5563; background: #f9fafb; }
+.kg-chip-safe    { border-color: #a7f3d0; color: #166534; background: #f0fdf4; }
+.kg-chip:hover { filter: brightness(0.97); }
+
+.kg-group-title {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 1rem 0 0.25rem; font-size: 0.9375rem; font-weight: 700; color: var(--kg-ink);
+  scroll-margin-top: 5rem;
+}
+.kg-group-attention { color: #b91c1c; }
+.kg-group-safe { color: #166534; }
+.kg-group-count { font-weight: 600; color: var(--kg-muted); }
+.kg-all-clear { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0; font-weight: 600; color: #166534; }
+
+.kg-safe-head { margin-top: 1rem; scroll-margin-top: 5rem; }
+.kg-safe-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.875rem 1rem; border-radius: var(--kg-r-card);
+  border: 1px solid #bbf7d0; background: #f0fdf4; color: #166534;
+  font-size: 0.9375rem; font-weight: 700; cursor: pointer; text-align: left;
+}
+.kg-safe-toggle-action { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.kg-safe-toggle-action i { margin-left: 0.25rem; @media (prefers-reduced-motion: no-preference) { transition: transform 0.15s ease; } }
+.kg-safe-toggle[aria-expanded="true"] .kg-safe-toggle-action i { transform: rotate(180deg); }
+
+/* Slim rows: name + rating tag only; tap still opens the full detail drawer. */
+.kg-slim-group { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+@media screen { .kg-slim-group.is-collapsed { display: none; } }
+@media (min-width: 1280px) { .kg-safe-group { grid-template-columns: 1fr 1fr; } }
+html .kg-slim-group .diagnostic-item {
+  padding: 0.625rem 0.875rem !important;
+  align-items: center !important;
+  gap: 0.625rem !important;
+  border-left-width: 3px;
+  margin: 0 !important;
+}
+html .kg-slim-group .diagnostic-item > .flex-1 > :not(:first-child) { display: none; }
+html .kg-slim-group .diagnostic-item > .flex-1 { min-width: 0; }
+html .kg-slim-group .diagnostic-item > :first-child { width: 1.5rem !important; height: 1.5rem !important; font-size: 0.75rem !important; margin-top: 0 !important; }
+html .kg-slim-group .diagnostic-item > span:first-child { font-size: 1rem !important; }
+html .kg-slim-group .diagnostic-item h4 { font-size: 0.875rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .kg-slim-group .diagnostic-item::after {
+  content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+  font-size: 0.6875rem; color: var(--kg-muted); margin-left: 0.25rem;
+}
+/* Space between the full "needs attention" cards. */
+#diagnosticCardsList > .diagnostic-item + .diagnostic-item { margin-top: 0.75rem; }
+
+/* Dark theme */
+body.dark-theme .kg-chip { background: #1c2026; border-color: #2f3540; color: #eef2f6; }
+body.dark-theme .kg-chip-toxic { color: #fca5a5; border-color: rgba(248,113,113,.45); }
+body.dark-theme .kg-chip-allergy { color: #d8b4fe; border-color: rgba(216,180,254,.45); }
+body.dark-theme .kg-chip-caution { color: #fcd34d; border-color: rgba(252,211,77,.45); }
+body.dark-theme .kg-chip-safe { color: #6ee7b7; border-color: rgba(110,231,183,.45); }
+body.dark-theme .kg-group-attention { color: #fca5a5; }
+body.dark-theme :is(.kg-group-safe, .kg-all-clear) { color: #6ee7b7; }
+body.dark-theme .kg-safe-toggle { background: rgba(110,231,183,.08); border-color: rgba(110,231,183,.3); color: #6ee7b7; }
+
+/* Print: everything expanded, no controls. */
+@media print {
+  .kg-chips, .kg-safe-toggle-action { display: none !important; }
+  .kg-slim-group { display: block !important; }
+}
+
+/* ======================================================================
+   ORGANISATION PASS (Nov 2026)
+   ====================================================================== */
+
+/* ---- Sidebar: navigation at the top, your things at the bottom ---- */
+nav.sidebar-nav { gap: 2px; }
+nav.sidebar-nav a { padding: 10px 12px; }
+.sidebar-divider { height: 1px; background: var(--kg-line); margin: 10px 12px; }
+aside.app-sidebar.collapsed .sidebar-divider { margin: 10px 6px; }
+aside.app-sidebar > .space-y-2 { display: flex; flex-direction: column; gap: 10px; }
+aside.app-sidebar > .space-y-2 > * + * { margin-top: 0 !important; }
+aside.app-sidebar .habitat-card { margin-bottom: 0; }
+body.dark-theme .sidebar-divider { background: #2f3540; }
+
+/* ---- Mobile header: one icon-button style everywhere ---- */
+.kg-hdr-btn {
+  width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #ffffff; border: 1px solid var(--kg-line); color: var(--kg-ink); font-size: 0.875rem;
+}
+body.dark-theme .kg-hdr-btn { background: #1c2026; border-color: #2f3540; color: #eef2f6; }
+
+/* ---- Scan page (phone): stable order (pet, photo, result). After a scan the
+   camera box shrinks to a slim row, and the score card gets a thumbnail that
+   opens the label full-screen, so nothing moves and nobody has to scroll back. ---- */
+.kg-photo-compact { display: none; }
+html.kg-has-result .kg-sec-photo:not(.kg-photo-expanded) > :not(:first-child):not(.kg-photo-compact) { display: none; }
+html.kg-has-result .kg-sec-photo:not(.kg-photo-expanded) .kg-photo-compact { display: flex; }
+.kg-photo-compact {
+  align-items: center; gap: 0.75rem; width: 100%; padding: 0; margin-top: 0.25rem;
+  background: none; border: 0; text-align: left; cursor: pointer; color: var(--kg-ink);
+}
+.kg-photo-compact img, .kg-score-thumb img { object-fit: cover; border-radius: 8px; border: 1px solid var(--kg-line); background: #1e293b; }
+.kg-photo-compact img { width: 3.5rem; height: 3.5rem; }
+.kg-photo-compact .kg-pc-title { font-size: 0.875rem; font-weight: 600; display: block; }
+.kg-photo-compact .kg-pc-sub { font-size: 0.8125rem; color: var(--kg-muted); display: block; }
+.kg-photo-compact .kg-pc-none { width: 3.5rem; height: 3.5rem; border-radius: 8px; background: #f3efe8; display: flex; align-items: center; justify-content: center; color: var(--kg-muted); flex-shrink: 0; }
+.kg-sec-score { position: relative; }
+.kg-score-thumb {
+  position: absolute; top: 0.75rem; right: 0.75rem; padding: 0; border: 0; background: none; cursor: zoom-in;
+  display: flex; flex-direction: column; align-items: center; gap: 0.125rem;
+  font-size: 0.6875rem; font-weight: 600; color: var(--kg-muted);
+}
+.kg-score-thumb[hidden] { display: none; }
+.kg-score-thumb img { width: 3rem; height: 3.75rem; }
+.kg-lightbox {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(10, 14, 10, 0.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem;
+}
+.kg-lightbox[hidden] { display: none; }
+.kg-lightbox img { max-width: 100%; max-height: calc(100vh - 6rem); object-fit: contain; border-radius: 8px; touch-action: pinch-zoom; }
+.kg-lightbox-close {
+  position: absolute; top: max(0.75rem, env(safe-area-inset-top)); right: 0.75rem;
+  width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 0; background: rgba(255,255,255,0.15); color: #fff; font-size: 1.125rem; cursor: pointer;
+}
+.kg-lightbox p { color: #e5e7eb; font-size: 0.875rem; margin-top: 0.75rem; }
+body.dark-theme .kg-photo-compact .kg-pc-none { background: #232830; }
+@media print { .kg-score-thumb, .kg-photo-compact, .kg-lightbox { display: none !important; } }
+
+/* ---- My pets (desktop): essentials first, the rest behind "More details" ---- */
+html #petProfilesGrid [data-pet-id] > .grid { background: none; border: 0; padding: 0; }
+html #petProfilesGrid [data-pet-id] > .grid strong { font-size: 0.875rem; white-space: normal; }
+@media screen { html #petProfilesGrid [data-pet-id]:not(.kg-pet-open) > .kg-pet-more { display: none; } }
+html #petProfilesGrid [data-pet-id] > .kg-pet-more { grid-template-columns: 1fr 1fr; }
+.kg-more-btn {
+  display: inline-flex; align-items: center; gap: 0.375rem; margin-top: -0.25rem;
+  font-size: 0.8125rem; font-weight: 600; color: var(--kg-primary); background: none; border: 0; cursor: pointer; padding: 0;
+}
+.kg-more-btn i { font-size: 0.6875rem; @media (prefers-reduced-motion: no-preference) { transition: transform 0.15s ease; } }
+.kg-more-btn[aria-expanded="true"] i { transform: rotate(180deg); }
+body.dark-theme .kg-more-btn { color: #a6d36e; }
+
+/* ---- Ingredient wiki: one filter bar ---- */
+.kg-filter-sep { width: 1px; height: 1.5rem; background: var(--kg-line); flex-shrink: 0; }
+/* The category is already shown at the top of each card. */
+html #wikiCardsContainer [data-category] .border-t > span:first-child { display: none; }
+html #wikiCardsContainer [data-category] .border-t { justify-content: flex-end; }
+
+/* ---- Profile: a clean summary until you tap "Edit profile" ---- */
+html #userProfileForm :is(input, select, textarea):disabled,
+html #userProfileForm:has(#firstNameInput:disabled) input[readonly] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  color: var(--kg-ink) !important;
+  -webkit-text-fill-color: var(--kg-ink);
+  opacity: 1;
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: default;
+}
+html #userProfileForm select:disabled:has(option[value=""]:checked) { color: var(--kg-muted) !important; -webkit-text-fill-color: var(--kg-muted); font-weight: 500; }
+html #userProfileForm:has(#firstNameInput:disabled) div:has(> input:disabled:placeholder-shown) { display: none; }
+html #userProfileForm:has(#firstNameInput:disabled) label { color: var(--kg-muted); font-weight: 500; margin-bottom: 0; }
+html #userProfileForm:has(#firstNameInput:disabled) .fa-lock { display: none; }
+body.dark-theme #userProfileForm :is(input, select):disabled { color: #eef2f6 !important; -webkit-text-fill-color: #eef2f6; }
+/* Profile summary: an empty choice reads "Not set" instead of "Select country".
+   (:has() can't be nested, so this matches the "Select …" placeholder option.) */
+html #userProfileForm div:has(> select:disabled > option[value=""]:checked) { position: relative; }
+html #userProfileForm select:disabled:has(> option[value=""]:checked) { color: transparent !important; -webkit-text-fill-color: transparent; }
+html #userProfileForm div:has(> select:disabled > option[value=""]:checked)::after {
+  content: "Not set"; position: absolute; left: 0; bottom: 0.55rem; font-size: 0.875rem; color: var(--kg-muted); pointer-events: none;
+}
+
+/* ======================================================================
+   HOME-COOKED MEAL CHECK (meal-check.js, Check food page)
+   html.kg-meal-mode is set by the "Home-cooked meal" tab. In that mode the
+   label-scan blocks are hidden (not removed), so results.js keeps working
+   and everything comes back as it was when switching back.
+   ====================================================================== */
+html .kg-meal { display: none; }
+html.kg-meal-mode .kg-meal { display: block; }
+html.kg-alt-mode .main-viewport > :not(header):not(#mealCheck):not(#portionCalc) { display: none !important; }
+html .kg-portion { display: none; }
+html.kg-portion-mode .kg-portion { display: block; }
+html.kg-alt-mode main:not(.main-viewport) > :not(.kg-mode-switch):not(#mealCheck):not(#portionCalc) { display: none !important; }
+html.kg-alt-mode #scanIdBadge { display: none; }
+html .kg-meal-subtitle, html .kg-portion-subtitle { display: none; }
+html.kg-portion-mode .kg-portion-subtitle { display: inline; }
+html.kg-meal-mode .kg-meal-subtitle { display: inline; }
+html.kg-alt-mode header button[onclick="window.print()"] { display: none; }
+
+/* Mode switch (segmented tabs) */
+html .kg-mode-switch { display: flex; padding: 4px; background: #f3efe8; border-radius: 999px; gap: 2px; font-size: 0.75rem; font-weight: 700; }
+html .kg-mode-switch [role="tab"] { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; border-radius: 999px; color: #3f4a3a; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+html .kg-mode-switch [role="tab"][aria-selected="true"] { background: #fff; color: #182811; border-color: #ebdcd0; box-shadow: 0 1px 2px rgba(24,40,17,.08); }
+html .kg-mode-switch [role="tab"][aria-selected="true"] i { color: #45671d; }
+html .kg-mode-switch [role="tab"]:focus-visible { outline: 2px solid #45671d; outline-offset: 2px; }
+html main > .kg-mode-switch { font-size: 0.8125rem; }
+html main > .kg-mode-switch [role="tab"] { padding: 9px 6px; gap: 5px; }
+
+/* Cards and steps */
+html .kg-meal-card { background: #fff; border: 1px solid #ebdcd0; border-radius: 24px; padding: 20px; }
+html main:not(.main-viewport) .kg-meal-card { padding: 16px; }
+html .kg-meal-step { font-size: 11px; font-weight: 800; color: #5c6857; margin-bottom: 12px; }
+
+/* Pets */
+html .kg-meal-pets { display: flex; flex-wrap: wrap; gap: 8px; }
+html .kg-meal-pet { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #ebdcd0; background: #fff; color: #3f4a3a; font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+html .kg-meal-pet.is-on { border: 2px solid #45671d; background: #f4f8ef; flex: 1 1 260px; padding: 11px; }
+html .kg-meal-pet-ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: #f3efe8; color: #5c6857; display: inline-flex; align-items: center; justify-content: center; }
+html .kg-meal-pet.is-on .kg-meal-pet-ico, html .kg-meal-summary .kg-meal-pet-ico { background: #e7efdc; color: #45671d; }
+html main:not(.main-viewport) .kg-meal-pets { flex-wrap: nowrap; overflow-x: auto; }
+html main:not(.main-viewport) .kg-meal-pet { flex: 0 0 auto; border-radius: 999px; padding: 6px 14px 6px 6px; gap: 8px; color: #182811; }
+html main:not(.main-viewport) .kg-meal-pet.is-on { padding: 5px 13px 5px 5px; font-weight: 800; }
+html main:not(.main-viewport) .kg-meal-pet-ico { width: 28px; height: 28px; font-size: 12px; }
+html main:not(.main-viewport) .kg-meal-summary .kg-meal-pet-ico { width: 36px; height: 36px; }
+
+/* Ingredient input + suggestions */
+html .kg-meal-combo { position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; border-radius: 16px; border: 1px solid #ebdcd0; background: #fbf9f6; }
+html .kg-meal-combo:focus-within { border-color: #45671d; box-shadow: 0 0 0 3px rgba(69,103,29,.15); }
+html .kg-meal-combo > i { color: #5c6857; font-size: 0.875rem; }
+html .kg-meal-combo input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 8px 0; font-size: 16px; color: #182811; outline: none; }
+html .kg-meal-add { padding: 7px 14px; border-radius: 12px; background: #fff; border: 1px solid #ebdcd0; font-size: 0.75rem; font-weight: 800; color: #45671d; cursor: pointer; }
+html #mealSuggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; background: #fff; border: 1px solid #ebdcd0; border-radius: 14px; box-shadow: 0 12px 30px -12px rgba(24,40,17,.3); padding: 6px; max-height: 260px; overflow-y: auto; }
+html #mealSuggest[hidden] { display: none; }
+html #mealSuggest li { padding: 9px 12px; border-radius: 10px; font-size: 0.875rem; color: #182811; cursor: pointer; }
+html #mealSuggest li:hover, html #mealSuggest li.is-active { background: #f4f8ef; }
+html .kg-meal-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+html .kg-meal-chips:empty { display: none; }
+html .kg-meal-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px 5px 12px; border-radius: 999px; background: #f3efe8; color: #182811; font-size: 0.75rem; font-weight: 700; }
+html .kg-meal-chip button { width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #5c6857; cursor: pointer; }
+html .kg-meal-chip button:hover { background: rgba(0,0,0,.06); color: #182811; }
+html .kg-meal-chip.kg-flash { animation: kgMealFlash .6s ease; }
+@keyframes kgMealFlash { 0%, 100% { background: #f3efe8; } 40% { background: #F2C14E; } }
+html .kg-meal-quick { margin-top: 10px; font-size: 11px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+html .kg-meal-quick:empty { display: none; }
+html .kg-meal-quick button { font-weight: 700; color: #45671d; cursor: pointer; padding: 2px 0; }
+html .kg-meal-quick button:hover { text-decoration: underline; }
+
+/* Cooking questions */
+html .kg-meal-qs > * + * { border-top: 1px solid #f5efe6; }
+html .kg-meal-q { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 0.875rem; }
+html main:not(.main-viewport) .kg-meal-q { font-size: 13px; }
+html .kg-meal-q-text { font-weight: 600; color: #182811; }
+html .kg-meal-q-hint { font-weight: 400; color: #5c6857; }
+html .kg-seg { display: inline-flex; flex-shrink: 0; padding: 2px; border-radius: 999px; background: #f3efe8; font-size: 0.75rem; font-weight: 700; }
+html .kg-seg label { position: relative; cursor: pointer; }
+html .kg-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+html .kg-seg span { display: block; padding: 5px 14px; border-radius: 999px; border: 1px solid transparent; color: #5c6857; }
+html .kg-seg input:checked + span { background: #fff; border-color: #ebdcd0; color: #182811; box-shadow: 0 1px 2px rgba(24,40,17,.08); }
+html .kg-seg input:focus-visible + span { outline: 2px solid #45671d; outline-offset: 1px; }
+
+/* Check button (yellow = "check food" action) */
+html .kg-meal-check { width: 100%; padding: 14px; border-radius: 16px; font-weight: 800; font-size: 0.875rem; background: var(--kg-accent); color: var(--kg-on-accent); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+html .kg-meal-check:hover:not(:disabled) { background: var(--kg-accent-hover); }
+html .kg-meal-check:disabled { opacity: .55; cursor: not-allowed; }
+html .kg-meal-hint { font-size: 12px; color: #5c6857; text-align: center; min-height: 1em; }
+html .kg-meal-hint:empty { display: none; }
+html .kg-meal-hint.is-error { color: #b91c1c; font-weight: 700; }
+
+/* Phone summary row (after checking) */
+html .kg-meal-summary { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #ebdcd0; border-radius: 16px; padding: 12px; }
+html .kg-meal-summary[hidden], html #mealInputs[hidden] { display: none; }
+html .kg-meal-edit { padding: 6px 14px; border-radius: 999px; background: #fbf9f6; border: 1px solid #ebdcd0; font-size: 0.75rem; font-weight: 800; color: #45671d; cursor: pointer; }
+
+/* Result */
+html .kg-meal-empty { border: 1.5px dashed #d9cbbd; border-radius: 24px; padding: 40px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+html .kg-meal-empty > i { font-size: 28px; color: #c9b9a6; margin-bottom: 4px; }
+html #mealResult.is-stale > :not(.kg-meal-stale-note) { opacity: .45; }
+html .kg-meal-stale-note { font-size: 12px; font-weight: 700; color: #8c633a; background: #fef9ec; border: 1px solid #f3dfae; border-radius: 12px; padding: 8px 12px; }
+html .kg-meal-verdict { display: flex; gap: 16px; align-items: flex-start; border-radius: 24px; padding: 20px; border: 1px solid; }
+html main:not(.main-viewport) .kg-meal-verdict { padding: 16px; gap: 12px; }
+html .kg-meal-verdict-ico { width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; }
+html main:not(.main-viewport) .kg-meal-verdict-ico { width: 44px; height: 44px; font-size: 17px; }
+html .kg-meal-verdict-kicker { font-size: 11px; font-weight: 800; }
+html .kg-meal-verdict-title { font-size: 1.5rem; line-height: 1.2; }
+html main:not(.main-viewport) .kg-meal-verdict-title { font-size: 1.125rem; }
+html .kg-meal-verdict-text { font-size: 0.875rem; margin-top: 4px; }
+html .kg-meal-verdict.is-toxic { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+html .kg-meal-verdict.is-toxic .kg-meal-verdict-ico { background: #dc2626; }
+html .kg-meal-verdict.is-allergy { background: #faf5ff; border-color: #e9d5ff; color: #581c87; }
+html .kg-meal-verdict.is-allergy .kg-meal-verdict-ico { background: #9333ea; }
+html .kg-meal-verdict.is-caution { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+html .kg-meal-verdict.is-caution .kg-meal-verdict-ico { background: #d97706; }
+html .kg-meal-verdict.is-unknown { background: #f8f7f4; border-color: #e2d9cd; color: #3f4a3a; }
+html .kg-meal-verdict.is-unknown .kg-meal-verdict-ico { background: #6b7566; }
+html .kg-meal-verdict.is-safe { background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; }
+html .kg-meal-verdict.is-safe .kg-meal-verdict-ico { background: #059669; }
+
+html .kg-meal-list { display: flex; flex-direction: column; gap: 10px; }
+html main:not(.main-viewport) .kg-meal-list { padding: 14px; }
+html .kg-meal-item { border-radius: 16px; padding: 12px; border-left: 4px solid; }
+html .kg-meal-item-head { display: flex; align-items: center; gap: 10px; list-style: none; }
+html .kg-meal-item-head::-webkit-details-marker { display: none; }
+html .kg-meal-badge { padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 10px; font-weight: 900; flex-shrink: 0; }
+html .kg-meal-item-title { font-weight: 700; font-size: 0.875rem; color: #182811; flex: 1; min-width: 0; }
+html .kg-meal-from { font-weight: 400; color: #5c6857; }
+html .kg-meal-score { font-size: 11px; font-weight: 800; flex-shrink: 0; }
+html .kg-meal-item-text { font-size: 12px; color: #3f4a3a; margin-top: 4px; }
+html .kg-meal-item.is-toxic { border-color: #dc2626; background: rgba(254,242,242,.7); }
+html .kg-meal-item.is-toxic .kg-meal-badge { background: #dc2626; }
+html .kg-meal-item.is-toxic .kg-meal-score { color: #b91c1c; }
+html .kg-meal-item.is-allergy { border-color: #9333ea; background: rgba(250,245,255,.8); }
+html .kg-meal-item.is-allergy .kg-meal-badge { background: #9333ea; }
+html .kg-meal-item.is-caution { border-color: #f59e0b; background: rgba(255,251,235,.8); }
+html .kg-meal-item.is-caution .kg-meal-badge { background: #d97706; }
+html .kg-meal-item.is-caution .kg-meal-score { color: #b45309; }
+html .kg-meal-item.is-unknown { border: 1.5px dashed #d9cbbd; }
+html .kg-meal-item.is-unknown .kg-meal-badge { background: #6b7566; }
+html .kg-meal-item.is-safe { border-color: #059669; background: rgba(236,253,245,.6); }
+html .kg-meal-item.is-safe .kg-meal-badge { background: #059669; }
+html .kg-meal-safe-group summary { cursor: pointer; }
+html .kg-meal-chev { font-size: 12px; color: #5c6857; @media (prefers-reduced-motion: no-preference) { transition: transform .15s; } }
+html .kg-meal-safe-group[open] .kg-meal-chev { transform: rotate(180deg); }
+html .kg-meal-tips { list-style: disc; padding-left: 20px; font-size: 0.875rem; color: #3f4a3a; display: grid; gap: 6px; }
+html .kg-meal-foot { font-size: 11px; color: #5c6857; text-align: center; }
+
+/* Dark theme */
+body.dark-theme .kg-mode-switch { background: var(--dk-surface-2); }
+body.dark-theme .kg-mode-switch [role="tab"] { color: #c3cbd4; }
+body.dark-theme .kg-mode-switch [role="tab"][aria-selected="true"] { background: var(--dk-surface); color: #eef2f6; border-color: var(--dk-line); }
+body.dark-theme .kg-mode-switch [role="tab"][aria-selected="true"] i { color: #a6d36e; }
+body.dark-theme :is(.kg-meal-card, .kg-meal-pet, .kg-meal-summary, .kg-meal-add, #mealSuggest, .kg-meal-edit) { background: var(--dk-surface); border-color: var(--dk-line); color: #eef2f6; }
+body.dark-theme .kg-meal-pet.is-on { background: #1f2a17; border-color: #a6d36e; }
+body.dark-theme :is(.kg-meal-pet-ico, .kg-meal-chip, .kg-seg) { background: var(--dk-surface-2); color: #c3cbd4; }
+body.dark-theme :is(.kg-meal-pet.is-on .kg-meal-pet-ico, .kg-meal-summary .kg-meal-pet-ico) { background: #2a3a1e; color: #a6d36e; }
+body.dark-theme .kg-meal-combo { background: var(--dk-surface-2); border-color: var(--dk-line); }
+body.dark-theme .kg-meal-combo input, body.dark-theme #mealSuggest li, body.dark-theme .kg-meal-chip { color: #eef2f6; }
+body.dark-theme #mealSuggest li:hover, body.dark-theme #mealSuggest li.is-active { background: #1f2a17; }
+body.dark-theme :is(.kg-meal-quick button, .kg-meal-add, .kg-meal-edit) { color: #a6d36e; }
+body.dark-theme .kg-meal-qs > * + * { border-color: var(--dk-line); }
+body.dark-theme :is(.kg-meal-q-text, .kg-meal-item-title) { color: #eef2f6; }
+body.dark-theme :is(.kg-meal-step, .kg-seg span, .kg-meal-hint, .kg-meal-item-text, .kg-meal-tips) { color: #c3cbd4; }
+body.dark-theme .kg-seg input:checked + span { background: var(--dk-surface); border-color: var(--dk-line); color: #eef2f6; }
+body.dark-theme .kg-meal-empty { border-color: var(--dk-line); }
+body.dark-theme .kg-meal-verdict.is-toxic { background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.35); color: #fecaca; }
+body.dark-theme .kg-meal-verdict.is-allergy { background: rgba(216,180,254,.10); border-color: rgba(216,180,254,.3); color: #e9d5ff; }
+body.dark-theme .kg-meal-verdict.is-caution { background: rgba(252,211,77,.10); border-color: rgba(252,211,77,.3); color: #fde68a; }
+body.dark-theme .kg-meal-verdict.is-unknown { background: var(--dk-surface-2); border-color: var(--dk-line); color: #c3cbd4; }
+body.dark-theme .kg-meal-verdict.is-safe { background: rgba(110,231,183,.10); border-color: rgba(110,231,183,.3); color: #a7f3d0; }
+body.dark-theme .kg-meal-item.is-toxic { background: rgba(248,113,113,.10); }
+body.dark-theme .kg-meal-item.is-allergy { background: rgba(216,180,254,.08); }
+body.dark-theme .kg-meal-item.is-caution { background: rgba(252,211,77,.08); }
+body.dark-theme .kg-meal-item.is-safe { background: rgba(110,231,183,.07); }
+body.dark-theme .kg-meal-item.is-unknown { border-color: var(--dk-line); }
+body.dark-theme .kg-meal-item.is-toxic .kg-meal-score { color: #fca5a5; }
+body.dark-theme .kg-meal-item.is-caution .kg-meal-score { color: #fcd34d; }
+body.dark-theme .kg-meal-stale-note { background: rgba(252,211,77,.10); border-color: rgba(252,211,77,.3); color: #fde68a; }
+
+@media print {
+  html.kg-meal-mode #mealInputs, html.kg-meal-mode .kg-mode-switch, html.kg-meal-mode .kg-meal-summary { display: none !important; }
+}
+
+/* ======================================================================
+   DAILY PORTION CALCULATOR (portion-calc.js, Check food page)
+   Reuses the meal check's card, question and segmented styles.
+   ====================================================================== */
+html .kg-portion-input { width: 80px; padding: 6px 10px; border-radius: 12px; border: 1px solid #ebdcd0; background: #fbf9f6; font-weight: 700; font-size: 16px; text-align: right; color: #182811; }
+html .kg-portion-input-wide { width: 116px; }
+html .kg-portion-input:focus, html .kg-portion-select:focus { outline: none; border-color: #45671d; box-shadow: 0 0 0 3px rgba(69,103,29,.15); }
+html .kg-portion-suffix { font-size: 12px; font-weight: 700; color: #5c6857; }
+html .kg-portion-select { padding: 7px 8px; border-radius: 12px; border: 1px solid #ebdcd0; background: #fff; font-size: 12px; font-weight: 700; color: #182811; }
+html #portionTargetRow[hidden] { display: none; }
+html .kg-portion-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 12px; border-radius: 14px; background: #fbf9f6; border: 1px solid #f0e6da; font-size: 13px; font-weight: 600; color: #182811; cursor: pointer; }
+html .kg-portion-check input { width: 18px; height: 18px; margin-top: 1px; accent-color: #45671d; flex-shrink: 0; }
+html .kg-portion-tip { font-size: 11px; color: #5c6857; margin-top: 8px; }
+html main:not(.main-viewport) .kg-portion-input { width: 70px; }
+html main:not(.main-viewport) .kg-portion-input-wide { width: 84px; }
+
+html .kg-portion-card { border-radius: 24px; border: 1px solid #cfe0bb; background: #f4f8ef; padding: 22px; }
+html main:not(.main-viewport) .kg-portion-card { padding: 16px; }
+html .kg-portion-kicker { font-size: 11px; font-weight: 800; color: #45671d; }
+html .kg-portion-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+html main:not(.main-viewport) .kg-portion-stats { gap: 10px; margin-top: 10px; }
+html .kg-portion-stat { background: #fff; border: 1px solid #e2ecd5; border-radius: 16px; padding: 16px; min-width: 0; }
+html main:not(.main-viewport) .kg-portion-stat { padding: 12px; }
+html .kg-portion-stat-label { font-size: 12px; font-weight: 700; color: #5c6857; }
+html .kg-portion-stat-value { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 1.875rem; line-height: 1.15; color: #182811; margin-top: 4px; font-variant-numeric: tabular-nums; }
+html main:not(.main-viewport) .kg-portion-stat-value { font-size: 1.4rem; }
+html .kg-portion-unit { font-size: 0.55em; font-weight: 700; }
+html .kg-portion-stat-sub { font-size: 12px; color: #5c6857; margin-top: 2px; }
+html .kg-portion-stat-empty { font-size: 12px; color: #5c6857; margin-top: 8px; }
+html .kg-portion-treats { font-size: 0.875rem; color: #3f4a3a; margin-top: 14px; }
+html .kg-portion-treats i { color: #b08a3e; margin-right: 4px; }
+html .kg-portion-note { font-size: 12.5px; color: #3f4a3a; margin-top: 10px; }
+html .kg-portion-note i { color: #45671d; margin-right: 4px; }
+html .kg-portion-note.is-warn { color: #92400e; }
+html .kg-portion-note.is-warn i { color: #d97706; }
+html .kg-portion-alert { display: flex; gap: 12px; align-items: flex-start; border-radius: 18px; padding: 14px 16px; background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; font-size: 13px; }
+html .kg-portion-alert > i { color: #dc2626; font-size: 18px; margin-top: 1px; }
+html .kg-portion-alert p + p { margin-top: 2px; }
+html .kg-portion-vet { display: flex; gap: 14px; align-items: flex-start; border-radius: 24px; padding: 20px; background: #f8f7f4; border: 1px solid #e2d9cd; color: #3f4a3a; }
+html .kg-portion-vet-ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: #45671d; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+html .kg-portion-how summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 800; color: #182811; }
+html .kg-portion-how summary::-webkit-details-marker { display: none; }
+html .kg-portion-how[open] .kg-meal-chev { transform: rotate(180deg); }
+html .kg-portion-how ol { list-style: decimal; padding-left: 20px; margin-top: 12px; display: grid; gap: 8px; font-size: 0.875rem; color: #3f4a3a; }
+html .kg-portion-source { font-size: 11px; color: #5c6857; margin-top: 10px; }
+html .kg-portion-disclaimer { border-radius: 16px; padding: 14px 16px; background: #fef9ec; border: 1px solid #f3dfae; color: #6b4f1d; font-size: 13px; }
+
+body.dark-theme :is(.kg-portion-input, .kg-portion-select, .kg-portion-check) { background: var(--dk-surface-2); border-color: var(--dk-line); color: #eef2f6; }
+body.dark-theme .kg-portion-card { background: #1c2616; border-color: #34452a; }
+body.dark-theme .kg-portion-kicker { color: #a6d36e; }
+body.dark-theme .kg-portion-stat { background: var(--dk-surface); border-color: var(--dk-line); }
+body.dark-theme .kg-portion-stat-value { color: #eef2f6; }
+body.dark-theme :is(.kg-portion-stat-label, .kg-portion-stat-sub, .kg-portion-stat-empty, .kg-portion-treats, .kg-portion-note, .kg-portion-how ol, .kg-portion-source, .kg-portion-tip) { color: #c3cbd4; }
+body.dark-theme .kg-portion-how summary { color: #eef2f6; }
+body.dark-theme .kg-portion-alert { background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.35); color: #fecaca; }
+body.dark-theme .kg-portion-vet { background: var(--dk-surface-2); border-color: var(--dk-line); color: #c3cbd4; }
+body.dark-theme .kg-portion-disclaimer { background: rgba(252,211,77,.10); border-color: rgba(252,211,77,.3); color: #fde68a; }
+@media print {
+  html.kg-portion-mode #portionCalc .kg-meal-card:not(.kg-portion-how), html.kg-portion-mode #portionPetList { display: none !important; }
+}
+
+/* ======================================================================
+   ACCESSIBILITY PASS (Google modern-web-guidance + axe, Nov 2026)
+   ====================================================================== */
+/* Native controls (selects, checkboxes, number fields, scrollbars) follow the theme. */
+html { color-scheme: light; }
+html:has(body.dark-theme) { color-scheme: dark; }
+
+/* Check food tabs: one row; scroll sideways rather than wrap on very small phones. */
+html .kg-mode-switch { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html main > .kg-mode-switch [role="tab"] { min-height: 44px; }
+
+/* Bigger tap areas on phones without making the controls look bigger. */
+html .kg-seg label::before { content: ""; position: absolute; inset: -6px 0; }
+html main:not(.main-viewport) .kg-seg span { padding: 8px 14px; }
+html .kg-meal-chip button { position: relative; width: 28px; height: 28px; }
+html .kg-meal-chip button::before { content: ""; position: absolute; inset: -8px; }
+html main:not(.main-viewport) .kg-meal-quick button { padding: 8px 2px; }
+html .kg-meal-add, html .kg-meal-edit { min-height: 36px; }
+/* Phone Pets page: edit / delete icon buttons (pets.js) */
+html .mobile-delete-pet { color: #dc2626; }
+html .mobile-edit-pet, html .mobile-delete-pet { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+/* Show/hide password eye button (auth pages) */
+html #togglePassBtn { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; }
+
+/* Selected states must not rely on colour alone: forced colours (Windows high contrast)
+   drops backgrounds and shadows, so draw an outline there. */
+@media (forced-colors: active) {
+  html .kg-mode-switch [role="tab"][aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; text-decoration: underline; }
+  html .kg-seg input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
+  html .kg-meal-pet.is-on { outline: 2px solid Highlight; }
+}
+
+/* Muted text and small badges: darker so they reach 4.5:1 (WCAG AA). The design keeps
+   the same hues, just a step deeper. */
+html .text-brand-muted, html .text-\[\#788673\] { color: #5c6857; }
+html .bg-orange-100.text-\[\#b45309\] { color: #9a3412; }
+html .text-\[\#7e22ce\] { color: #6b21a8; }
+html #demoScoreDisplay.text-\[\#16a34a\] { color: #15803d; }
+/* Unselected pet on the scan page was faded to 75%, which made its small text unreadable. */
+html #petPickerBox .opacity-75 { opacity: .9; }

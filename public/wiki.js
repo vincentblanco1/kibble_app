@@ -415,11 +415,11 @@ document.addEventListener('DOMContentLoaded', () => {
               ${aliasText ? `<span class="text-[10.5px] text-[#788673]">${aliasText}</span>` : ''}
             </div>
             <span class="card-score-badge px-2 py-0.5 rounded-full ${badge.badgeBg} ${badge.badgeText} font-black text-[9px] border ${badge.badgeBorder}">
-              Score: ${item.severity_score}
+              Risk ${item.severity_score}/100
             </span>
           </div>
           <p class="text-xs text-[#586754] leading-relaxed line-clamp-2">${notesPreview}</p>
-          <span class="text-[11px] font-extrabold text-[#45671d] block">Read Clinical Dossier →</span>
+          <span class="text-[11px] font-extrabold text-[#45671d] block">Details →</span>
         `;
       } else {
         card.innerHTML = `
@@ -433,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${aliasText ? `<span class="text-xs text-[#788673] font-medium">${aliasText}</span>` : ''}
             </div>
             <span class="card-score-badge px-2.5 py-1 rounded-full ${badge.badgeBg} ${badge.badgeText} font-extrabold text-[10px] uppercase border ${badge.badgeBorder}">
-              Score: ${item.severity_score}
+              Risk ${item.severity_score}/100
             </span>
           </div>
 
@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="pt-3 border-t border-[#ebdcd0] flex items-center justify-between text-xs">
             <span class="text-[#788673] font-bold">${escapeHtml(item.category || '')}</span>
             <span class="text-[#45671d] font-extrabold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-              Read Dossier →
+              Details →
             </span>
           </div>
         `;
@@ -531,7 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
           tierLabel.className = `card-tier-label text-[9.5px] font-extrabold uppercase tracking-wider ${badge.label} block mb-0.5`;
         }
         if (scoreBadge) {
-          scoreBadge.textContent = `Score: ${item.severity_score}`;
+          scoreBadge.textContent = `Risk ${item.severity_score}/100`;
           scoreBadge.className = `card-score-badge px-2.5 py-1 rounded-full font-extrabold text-[10px] uppercase border ${badge.badgeBg} ${badge.badgeText} ${badge.badgeBorder}`;
         }
         if (canineBlock) canineBlock.classList.remove('ring-2', 'ring-[#45671d]', 'scale-[1.02]', 'opacity-40');
@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (launchCompareBtn) {
-      launchCompareBtn.textContent = `View Side-by-Side (${selectedCompounds.length}/2)`;
+      launchCompareBtn.textContent = `Compare (${selectedCompounds.length}/2)`;
       if (selectedCompounds.length === 2) {
         launchCompareBtn.disabled = false;
         launchCompareBtn.classList.remove('opacity-50', 'cursor-not-allowed');
@@ -698,7 +698,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (comparePrompt) {
           const name1 = allIngredients[selectedCompounds[0]]?.primary_name || selectedCompounds[0];
           const name2 = allIngredients[selectedCompounds[1]]?.primary_name || selectedCompounds[1];
-          comparePrompt.innerHTML = `Ready! Comparing <strong class="text-[#182811]">${escapeHtml(name1)}</strong> vs <strong class="text-[#182811]">${escapeHtml(name2)}</strong>. Click 'View Side-by-Side' to launch.`;
+          comparePrompt.innerHTML = `Ready! Comparing <strong class="text-[#182811]">${escapeHtml(name1)}</strong> vs <strong class="text-[#182811]">${escapeHtml(name2)}</strong>. Tap Compare to see them side by side.`;
         }
       } else {
         launchCompareBtn.disabled = true;
@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="text-[10.5px] text-[#788673]">${escapeHtml(item.aliases || '')}</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-black border ${badge.badgeBg} ${badge.badgeText} ${badge.badgeBorder}">
-            Score: ${item.severity_score}
+            Risk ${item.severity_score}/100
           </span>
         </div>
 

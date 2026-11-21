@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fullName = [firstName, middleName, lastName].filter(Boolean).join(' ') || kgUser.name || '—';
     if (displayFullName) displayFullName.textContent = fullName;
     if (displayEmail) displayEmail.textContent = userProfile.email || kgUser.email || '—';
-    if (displayRole) displayRole.textContent = `Verified Owner${userProfile.city ? ' • ' + userProfile.city : ''}`;
+    if (displayRole) displayRole.textContent = `Pet owner${userProfile.city ? ' • ' + userProfile.city : ''}`;
 
     // Handle avatar: show initials by default, photo if uploaded
     const profileAvatarInitials = document.getElementById('profileAvatarInitials');

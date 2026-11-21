@@ -14,105 +14,104 @@
   <!-- Mobile Top Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-[#ebdcd0] flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <a href="mobile-index.html" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811]">
-        <i class="fa-solid fa-arrow-left"></i>
+      <a href="mobile-index.html" aria-label="Back to home" class="w-9 h-9 rounded-full bg-white border border-[#e6ddd2] flex items-center justify-center text-sm text-[#182811]">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       </a>
-      <h1 class="text-sm font-black text-[#182811]">Settings</h1>
+      <h1 class="text-base font-extrabold text-[#182811]">Settings</h1>
     </div>
-    <span class="text-[10px] font-bold text-[#788673]">v2.4.0</span>
+    <span class="text-xs text-[#788673]">Version 2.4.0</span>
   </header>
 
   <main class="p-4 space-y-4">
     <!-- Theme Settings -->
     <div class="tactile-card p-4 bg-white space-y-3">
-      <span class="text-[10px] font-extrabold uppercase text-[#788673] tracking-wider block">Appearance</span>
-      <div class="flex items-center gap-2 p-1 bg-[#fbf9f6] rounded-xl border border-[#ebdcd0]">
+      <h2 class="text-base font-bold text-[#182811]">Appearance</h2>
+      <div class="flex items-center gap-2 p-1 bg-[#fbf9f6] rounded-xl border border-[#ebdcd0]" role="group" aria-label="Theme">
         <button type="button" id="themeLightBtn" class="flex-1 py-1.5 rounded-lg font-bold text-xs bg-[#45671d] text-white shadow-xs flex items-center justify-center gap-1.5">
-          <i class="fa-regular fa-sun"></i> Light
+          <i class="fa-regular fa-sun" aria-hidden="true"></i> Light
         </button>
         <button type="button" id="themeDarkBtn" class="flex-1 py-1.5 rounded-lg font-bold text-xs text-[#788673] flex items-center justify-center gap-1.5">
-          <i class="fa-regular fa-moon"></i> Dark
+          <i class="fa-regular fa-moon" aria-hidden="true"></i> Dark
         </button>
       </div>
     </div>
 
     <!-- Data Management -->
     <div class="tactile-card p-4 bg-white space-y-3 text-xs">
-      <span class="text-[10px] font-extrabold uppercase text-[#788673] tracking-wider block">Local Backup &amp; Storage</span>
-      <button type="button" id="exportDataBtn" class="w-full py-2 bg-[#fbf9f6] border border-[#ebdcd0] hover:border-[#45671d] rounded-xl font-bold text-[#182811] flex items-center justify-center gap-2">
-        <i class="fa-solid fa-download text-[#45671d]"></i> Export Local JSON Backup
+      <h2 class="text-base font-bold text-[#182811]">Your data</h2>
+      <button type="button" id="exportDataBtn" class="w-full py-2.5 bg-white border border-[#e6ddd2] hover:border-[#45671d] rounded-xl font-semibold text-sm text-[#182811] flex items-center justify-center gap-2">
+        <i class="fa-solid fa-download text-[#45671d]" aria-hidden="true"></i> Download a backup
       </button>
-      <button type="button" id="clearCacheBtn" class="w-full py-2 bg-red-50 border border-red-200 text-red-600 rounded-xl font-bold flex items-center justify-center gap-2">
-        <i class="fa-solid fa-trash text-red-600"></i> Clear Local Storage Cache
+      <button type="button" id="clearCacheBtn" class="w-full py-2.5 bg-white border border-[#e6ddd2] text-red-700 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+        <i class="fa-solid fa-trash" aria-hidden="true"></i> Clear saved scans on this device
       </button>
     </div>
 
     <!-- Report / Dispute Issue -->
     <div class="tactile-card p-4 bg-white space-y-3 text-xs">
-      <span class="text-[10px] font-extrabold uppercase text-[#788673] tracking-wider block">Flag Inaccurate Token / Report Issue</span>
+      <h2 class="text-base font-bold text-[#182811]">Report a problem</h2>
+      <p class="text-sm text-[#788673]">Tell us if a result looks wrong. Our team reviews every report.</p>
       <form id="disputeReportForm" class="space-y-2.5">
         <div>
-          <label class="font-bold text-[#788673] block mb-1">Category</label>
+          <label for="reportCategory" class="font-semibold text-sm text-[#3f4a3a] block mb-1">What kind of problem?</label>
           <select id="reportCategory" class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
-            <option value="Chemical Misclassification">Chemical Misclassification</option>
-            <option value="OCR Inaccuracy">OCR Recognition Error</option>
-            <option value="Species Tolerance Discrepancy">Species Tolerance Discrepancy</option>
+            <option value="Chemical Misclassification">An ingredient has the wrong risk level</option>
+            <option value="OCR Inaccuracy">The scan misread the label</option>
+            <option value="Species Tolerance Discrepancy">The result is wrong for dogs or cats</option>
           </select>
         </div>
         <div>
-          <label class="font-bold text-[#788673] block mb-1">Ingredient / Batch Reference</label>
-          <input type="text" id="reportReference" placeholder="e.g. BHA or #KG-9102" class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
+          <label for="reportReference" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Ingredient or scan ID (optional)</label>
+          <input type="text" id="reportReference" placeholder="e.g. BHA or KG-9102" class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold">
         </div>
         <div>
-          <label class="font-bold text-[#788673] block mb-1">Issue Description</label>
-          <textarea id="reportDescription" rows="3" required placeholder="Describe what went wrong..." class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold"></textarea>
+          <label for="reportDescription" class="font-semibold text-sm text-[#3f4a3a] block mb-1">Details</label>
+          <textarea id="reportDescription" rows="3" required placeholder="What happened, and what did you expect?" class="w-full bg-[#fbf9f6] border border-[#ebdcd0] rounded-xl px-3 py-2 font-semibold"></textarea>
         </div>
-        <button type="submit" class="w-full py-2 bg-[#45671d] text-white rounded-xl font-bold uppercase tracking-wider text-[11px] shadow-xs">
-          Submit Report
+        <button type="submit" class="w-full py-2.5 bg-[#45671d] text-white rounded-xl font-bold text-sm">
+          Send report
         </button>
       </form>
-      <div id="reportSuccessAlert" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-[#15803d] font-semibold flex items-center gap-2">
-        <i class="fa-solid fa-circle-check"></i>
-        <span>Report logged. Thanks for helping keep evaluations accurate!</span>
+      <div id="reportSuccessAlert" role="status" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-[#15803d] font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span>Thanks, we got your report.</span>
       </div>
     </div>
 
     <!-- Recent Inquiries Log -- was missing on mobile entirely, so there was no way to
          see the status of a report (or an admin's reply) once it was filed. -->
     <div class="tactile-card p-4 bg-white space-y-2.5 text-xs">
-      <div class="flex items-center justify-between pb-2 border-b border-[#f5efe6]">
-        <span class="text-[10px] font-extrabold uppercase text-[#788673] tracking-wider flex items-center gap-1.5">
-          <i class="fa-solid fa-clock-rotate-left"></i> Recent Inquiries
-        </span>
-        <span class="text-[10.5px] font-bold text-[#45671d]" id="reportsCountBadge">0 Logged</span>
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-[#182811]">Your reports</h2>
+        <span class="text-sm font-semibold text-[#45671d]" id="reportsCountBadge"></span>
       </div>
-      <div id="recentReportsList" class="space-y-2 max-h-56 overflow-y-auto">
-        <div class="py-4 text-center text-[#788673] text-[11px]">
-          <p>No active disputes or bug reports filed yet.</p>
+      <div id="recentReportsList" data-paginate="5" data-paginate-label="reports" class="space-y-2 max-h-56 overflow-y-auto">
+        <div class="py-3 text-center text-[#788673] text-sm">
+          <p>Loading your reports…</p>
         </div>
       </div>
     </div>
   </main>
 
   <!-- Mobile Floating Bottom Navigation Bar -->
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Main">
     <a href="mobile-index.html" class="mobile-nav-item">
       <i class="fa-solid fa-shapes"></i>
-      <span>Overview</span>
+      <span>Home</span>
     </a>
     <a href="mobile-wiki.html" class="mobile-nav-item">
       <i class="fa-solid fa-book-medical"></i>
       <span>Wiki</span>
     </a>
-    <a href="mobile-results.html" class="scan-fab-container">
+    <a href="mobile-results.html" class="scan-fab-container" aria-label="Scan and check food">
       <div class="scan-fab-bubble">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
       </div>
       <span class="scan-fab-label">Scan</span>
     </a>
     <a href="mobile-history.html" class="mobile-nav-item">
       <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Logs</span>
+      <span>History</span>
     </a>
     <a href="mobile-pets.html" class="mobile-nav-item">
       <i class="fa-solid fa-paw"></i>
@@ -122,5 +121,6 @@
 
   <script src="app.js"></script>
   <script src="settings.js"></script>
+  <script src="pagination.js"></script>
 </body>
 </html>

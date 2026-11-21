@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
       capturedImagePreview.classList.add('hidden');
     }
     if (tapPillContainer) {
-      tapPillContainer.innerHTML = '<i class="fa-solid fa-camera mr-1"></i> Tap to Open Camera Viewfinder';
+      tapPillContainer.innerHTML = '<i class="fa-solid fa-camera mr-1"></i> Tap to open the camera';
     }
     stopCamera(e);
   });
@@ -847,10 +847,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Result panels: busy / error / not pet food / real result
     // ---------------------------------------------------------------------
     const RATING = {
-      Safe:    { color: '#16a34a', label: 'Low Risk',      pill: '✅ Safe',         pillCls: 'bg-[#ecfdf5] text-[#15803d] border border-[#4caf50]', word: 'SAFE',    border: 'border-l-[#4caf50]', iconBg: 'bg-[#f0fdf4]', iconFg: 'text-emerald-600', icon: 'fa-check',                  emoji: '🌿', badge: 'bg-emerald-100 text-[#15803d]', cat: 'text-[#16a34a]' },
-      Caution: { color: '#ff9800', label: 'Moderate Risk', pill: '⚠️ Caution Flag', pillCls: 'bg-[#fff3e0] text-[#b45309] border border-[#f59e0b]', word: 'CAUTION', border: 'border-l-[#ff9800]', iconBg: 'bg-[#fff8ed]', iconFg: 'text-[#ff9800]',  icon: 'fa-triangle-exclamation',   emoji: '🧪', badge: 'bg-orange-100 text-[#b45309]',  cat: 'text-[#8c633a]' },
-      Toxic:   { color: '#dc2626', label: 'High Risk',     pill: '⛔ Toxic Flag',   pillCls: 'bg-[#fef2f2] text-[#b91c1c] border border-[#dc2626]', word: 'TOXIC',   border: 'border-l-[#dc2626]', iconBg: 'bg-[#fef2f2]', iconFg: 'text-[#dc2626]',  icon: 'fa-skull-crossbones',       emoji: '☠️', badge: 'bg-red-100 text-[#b91c1c]',     cat: 'text-[#b91c1c]' },
-      'Not Rated': { color: '#9e9e9e', label: 'Not Rated', pill: '❔ Not Rated',   pillCls: 'bg-gray-100 text-gray-600 border border-gray-300',     word: 'NOT RATED', border: 'border-l-gray-400', iconBg: 'bg-gray-50',  iconFg: 'text-gray-500',   icon: 'fa-circle-question',        emoji: '❔', badge: 'bg-gray-100 text-gray-600',     cat: 'text-gray-500' }
+      Safe:    { color: '#16a34a', label: 'Low Risk',      pill: 'Safe',         pillCls: 'bg-[#ecfdf5] text-[#15803d] border border-[#4caf50]', word: 'Safe',    border: 'border-l-[#4caf50]', iconBg: 'bg-[#f0fdf4]', iconFg: 'text-emerald-600', icon: 'fa-check',                  emoji: '🌿', badge: 'bg-emerald-100 text-[#15803d]', cat: 'text-[#16a34a]' },
+      Caution: { color: '#ff9800', label: 'Moderate Risk', pill: 'Caution', pillCls: 'bg-[#fff3e0] text-[#b45309] border border-[#f59e0b]', word: 'Caution', border: 'border-l-[#ff9800]', iconBg: 'bg-[#fff8ed]', iconFg: 'text-[#ff9800]',  icon: 'fa-triangle-exclamation',   emoji: '🧪', badge: 'bg-orange-100 text-[#b45309]',  cat: 'text-[#8c633a]' },
+      Toxic:   { color: '#dc2626', label: 'High Risk',     pill: 'Toxic',   pillCls: 'bg-[#fef2f2] text-[#b91c1c] border border-[#dc2626]', word: 'Toxic',   border: 'border-l-[#dc2626]', iconBg: 'bg-[#fef2f2]', iconFg: 'text-[#dc2626]',  icon: 'fa-skull-crossbones',       emoji: '☠️', badge: 'bg-red-100 text-[#b91c1c]',     cat: 'text-[#b91c1c]' },
+      'Not Rated': { color: '#9e9e9e', label: 'Not Rated', pill: 'Not rated',   pillCls: 'bg-gray-100 text-gray-600 border border-gray-300',     word: 'Not rated', border: 'border-l-gray-400', iconBg: 'bg-gray-50',  iconFg: 'text-gray-500',   icon: 'fa-circle-question',        emoji: '❔', badge: 'bg-gray-100 text-gray-600',     cat: 'text-gray-500' }
     };
     const PILL_BASE = 'px-2.5 py-1 rounded font-extrabold text-[10.5px] uppercase inline-block ';
 
@@ -967,7 +967,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       entry.title = it.name || entry.title;
       if (it.allergy) {
-        entry.badge = it.allergy.match === 'direct' ? 'ALLERGY' : 'POSSIBLE ALLERGY';
+        entry.badge = it.allergy.match === 'direct' ? 'Allergy' : 'Possible allergy';
         entry.badgeClass = 'bg-purple-100 text-[#7e22ce]';
         entry.mechanism = it.allergy.message + ' ' + (entry.mechanism || '');
       }
@@ -984,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const al = it.allergy;
       const hazard = it.status === 'Safe' && !al ? 'safe' : 'caution';
       const border = al ? 'border-l-[#9333ea]' : s.border;
-      const alPill = al ? '<span class="px-2' + (IS_MOBILE ? '' : '.5') + ' py-0.5 rounded bg-purple-100 text-[#7e22ce] font-extrabold text-[' + (IS_MOBILE ? '8.5' : '9.5') + 'px] shrink-0">' + (al.match === 'direct' ? 'ALLERGY' : 'POSSIBLE ALLERGY') + '</span>' : '';
+      const alPill = al ? '<span class="px-2' + (IS_MOBILE ? '' : '.5') + ' py-0.5 rounded bg-purple-100 text-[#7e22ce] font-extrabold text-[' + (IS_MOBILE ? '8.5' : '9.5') + 'px] shrink-0">' + (al.match === 'direct' ? 'Allergy' : 'Possible allergy') + '</span>' : '';
       const pill = '<span class="' + (IS_MOBILE ? 'px-1.5 py-0.5 rounded ' + s.badge + ' font-black text-[8.5px] shrink-0' : 'px-2.5 py-0.5 rounded ' + s.badge + ' font-extrabold text-[9.5px]') + '">' + s.word + '</span>';
       const pills = al ? '<span class="flex items-center gap-1">' + alPill + pill + '</span>' : pill;
       const notes = esc(it.notes || 'No specific restrictions recorded.');
@@ -996,14 +996,14 @@ document.addEventListener('DOMContentLoaded', () => {
           allergyLine + '<p class="text-[10.5px] text-[#788673] mt-0.5 leading-snug">' + notes + '</p></div></div>';
       }
       const entry = liveFindings[key];
-      const alt = (entry && entry.alternative && !/^No alternative/.test(entry.alternative)) ? 'Suggested alternative: ' + entry.alternative : (it.status === 'Safe' ? 'Rated safe in the KibbleGuard database' : 'Open the drill-down for details');
+      const alt = (entry && entry.alternative && !/^No alternative/.test(entry.alternative)) ? 'Suggested alternative: ' + entry.alternative : (it.status === 'Safe' ? 'Rated safe in the KibbleGuard database' : 'Tap for details');
       return '<div class="tactile-card p-4 bg-white border-l-4 ' + border + ' flex items-start gap-4 diagnostic-item cursor-pointer hover:border-[#45671d] transition-all group" data-hazard="' + hazard + '" data-token="' + key + '">' +
         '<div class="w-9 h-9 rounded-full ' + (al ? 'bg-purple-50' : s.iconBg) + ' flex items-center justify-center text-base shrink-0 mt-0.5 ' + (al ? 'text-[#9333ea]' : s.iconFg) + '"><i class="fa-solid ' + (al ? 'fa-paw' : s.icon) + '"></i></div>' +
         '<div class="flex-1 space-y-1"><div class="flex items-center justify-between"><h4 class="font-extrabold text-sm text-[#182811] group-hover:text-[#45671d] transition-colors">' + esc(it.name || 'Ingredient') + '</h4>' + pills + '</div>' +
         allergyLine +
         '<p class="text-[11px] font-bold ' + s.cat + '">Category: ' + esc(it.category || 'Ingredient') + '</p>' +
         '<p class="text-xs text-[#788673]">' + notes + '</p>' +
-        '<div class="flex items-center justify-between pt-1"><p class="text-[10.5px] font-bold ' + s.cat + '">' + esc(alt) + '</p><span class="text-[10.5px] font-extrabold text-[#45671d] group-hover:underline">Drill down →</span></div></div></div>';
+        '<div class="flex items-center justify-between pt-1"><p class="text-[10.5px] font-bold ' + s.cat + '">' + esc(alt) + '</p><span class="text-[10.5px] font-extrabold text-[#45671d] group-hover:underline">Details →</span></div></div></div>';
     }
 
     let listBound = null;
@@ -1016,7 +1016,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // reflects the real scan, matching the "KG-" prefix the rest of the customer app uses.
       var scanIdBadge = $('scanIdBadge');
       if (scanIdBadge) {
-        scanIdBadge.textContent = currentScanId ? (IS_MOBILE ? '#KG-' + currentScanId : 'SCAN ID: #KG-' + currentScanId) : 'No scan yet';
+        scanIdBadge.textContent = currentScanId ? (IS_MOBILE ? '#KG-' + currentScanId : 'Scan #KG-' + currentScanId) : 'No scan yet';
       }
       renderDisputeStatus(data.dispute || null);
       var lowConfidenceBanner = $('lowConfidenceBanner');
@@ -1072,7 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (p.gauge) { p.gauge.setAttribute('stroke', style.color); p.gauge.style.strokeDashoffset = String(251.2 * (1 - score / 100)); }
       if (p.score) p.score.textContent = String(score);
       if (p.label) { p.label.textContent = style.label; p.label.style.color = style.color; }
-      if (p.pill) { p.pill.className = PILL_BASE + style.pillCls; p.pill.textContent = allergyItems.length ? '🚨 Allergy Alert' : style.pill; }
+      if (p.pill) { p.pill.className = PILL_BASE + style.pillCls; p.pill.textContent = allergyItems.length ? 'Allergy alert' : style.pill; }
       if (emergencyTriageBtn) {
         const isFatal = tally.Toxic > 0 || data.rating === 'Toxic' || allergyItems.some(function (it) { return it.allergy && it.allergy.match === 'direct'; });
         emergencyTriageBtn.classList.toggle('hidden', !isFatal);
@@ -1085,12 +1085,12 @@ document.addEventListener('DOMContentLoaded', () => {
           p.headline.textContent = 'Allergy alert for ' + allergyItems[0].allergy.pet + ': ' + allergyNames.slice(0, 3).join(', ') + (allergyNames.length > 3 ? ' +' + (allergyNames.length - 3) + ' more' : '');
         } else {
           p.headline.textContent = names.length
-            ? 'Contains Flagged Ingredients: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' +' + (names.length - 3) + ' more' : '')
+            ? 'Flagged: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' +' + (names.length - 3) + ' more' : '')
             : (items.length ? 'No Flagged Ingredients Detected' : 'No ingredients could be read from this label');
         }
       }
       if (p.sub) {
-        let sentence = 'The rule-engine matched ' + otherFlagged.length + ' flagged ingredient' + (otherFlagged.length === 1 ? '' : 's') + ' against ' + speciesName.toLowerCase() + ' veterinary toxicological records.';
+        let sentence = 'Found ' + otherFlagged.length + ' flagged ingredient' + (otherFlagged.length === 1 ? '' : 's') + ' using ' + speciesName.toLowerCase() + ' safety records.';
         if (allergyItems.length) {
           const direct = allergyItems.some(function (it) { return it.allergy.match === 'direct'; });
           sentence = allergyItems[0].allergy.pet + "'s profile lists " + unique(allergyItems.map(function (it) { return it.allergy.term; })).join(', ') +

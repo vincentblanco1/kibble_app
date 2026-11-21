@@ -22,17 +22,15 @@
   <!-- Mobile App Header with Profile & Settings Links -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-[#ebdcd0] flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="Logo" class="w-7 h-7">
-      <div>
-        <h1 class="text-sm font-black text-[#182811] leading-none">KibbleGuard</h1>
-        <span class="text-[9px] font-extrabold text-[#45671d]">SAFETY LAB</span>
-      </div>
+      <img src="kibbleguard-logo.png" onerror="this.onerror=null; this.src='https://api.iconify.design/solar:shield-warning-bold-duotone.svg?color=%2345671d';" alt="" width="28" height="28" class="w-7 h-7">
+      <h1 class="text-base font-extrabold text-[#182811] leading-none">KibbleGuard</h1>
     </div>
     
     <div class="flex items-center gap-2">
       <!-- Notification Bell Dropdown Container -->
       <div class="relative">
         <button type="button" id="notificationBellBtn" class="relative w-8 h-8 rounded-full bg-white border border-[#ebdcd0] text-[#182811] flex items-center justify-center cursor-pointer shadow-2xs" title="Notifications">
+            <span class="sr-only">Notifications</span>
           <i class="fa-regular fa-bell text-xs"></i>
           <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow-xs">2</span>
         </button>
@@ -40,8 +38,8 @@
         <!-- Dropdown Menu (Anchored for mobile viewports) -->
         <div id="notificationDropdown" class="hidden absolute right-[-48px] mt-2.5 w-72 sm:w-80 bg-white rounded-2xl border border-[#ebdcd0] shadow-2xl z-50 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between pb-2 border-b border-[#f5efe6]">
-            <span class="font-extrabold text-xs text-[#182811] uppercase tracking-wide">Notifications</span>
-            <button type="button" id="markAllReadBtn" class="text-[10.5px] font-bold text-[#45671d] hover:underline cursor-pointer">Mark read</button>
+            <span class="font-bold text-sm text-[#182811]">Notifications</span>
+            <button type="button" id="markAllReadBtn" class="text-[10.5px] font-bold text-[#45671d] hover:underline cursor-pointer">Mark all as read</button>
           </div>
           <div id="notificationListContainer" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
           <div class="pt-2 border-t border-[#f5efe6] text-center">
@@ -51,18 +49,14 @@
       </div>
 
       <!-- Profile Avatar Button -->
-      <a href="mobile-profile.html" id="mobileHeaderAvatar" class="w-8 h-8 rounded-full bg-emerald-100 border border-[#45671d] text-[#45671d] font-black text-xs flex items-center justify-center shadow-2xs" title="Profile">
+      <a href="mobile-profile.html" id="mobileHeaderAvatar" class="w-8 h-8 rounded-full bg-emerald-100 border border-[#45671d] text-[#45671d] font-black text-xs flex items-center justify-center shadow-2xs" title="Profile" aria-label="Your profile">
         U
       </a>
 
-      <!-- Settings Gear Button -->
-      <a href="mobile-settings.html" class="w-8 h-8 rounded-full bg-slate-100 border border-[#ebdcd0] text-[#182811] flex items-center justify-center text-xs" title="Settings">
-        <i class="fa-solid fa-gear"></i>
-      </a>
 
-      <!-- Mobile Sign Out Button (handled by app.js) -->
-      <button type="button" id="sidebarSignOutBtn" class="w-8 h-8 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center text-xs" title="Sign Out" aria-label="Sign Out">
-        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      <!-- Sign out now lives on the profile page; kept (hidden) because app.js binds it -->
+      <button type="button" id="sidebarSignOutBtn" class="hidden w-9 h-9 rounded-full bg-white border border-[#e6ddd2] text-[#3f4a3a] flex items-center justify-center text-sm" title="Sign out" aria-label="Sign out">
+        <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
       </button>
     </div>
   </header>
@@ -70,48 +64,40 @@
   <!-- Mobile Workspace Content -->
   <main class="p-4 space-y-4">
 
-    <!-- Veterinary Disclaimer Banner -->
-    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-2.5">
-      <i class="fa-solid fa-stethoscope text-amber-700 shrink-0"></i>
-      <p class="text-xs font-semibold text-amber-800">Vet Approved, Not a replacement for vet check ups</p>
-    </div>
+    <!-- Main action: scan a label -->
+    <a href="mobile-results.html" class="block rounded-2xl p-5 bg-[#182811] text-white space-y-1">
+      <span class="flex items-center justify-between">
+        <span class="text-lg font-display font-extrabold">Scan a pet food label</span>
+        <i class="fa-solid fa-camera text-lg" aria-hidden="true"></i>
+      </span>
+      <span class="block text-sm text-slate-300">Take a photo of the ingredient list and we'll check it for your pets.</span>
+    </a>
 
     <!-- Search Bar -->
     <div class="relative w-full">
-      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#788673] text-xs"></i>
-      <input type="text" id="overviewSearchInput" placeholder="Search ingredients (e.g. BHA, Xylitol)..." class="w-full bg-white border border-[#ebdcd0] rounded-xl pl-9 pr-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#45671d] shadow-2xs">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#788673] text-sm" aria-hidden="true"></i>
+      <input type="text" id="overviewSearchInput" placeholder="Search ingredients" aria-label="Search ingredients" enterkeyhint="search" autocomplete="off" class="w-full bg-white border border-[#e6ddd2] rounded-xl pl-10 pr-3 py-2.5 text-xs focus:outline-none focus:border-[#45671d]">
     </div>
 
     <!-- 3 Mobile Metric Cards -- ids match desktop's #overview* ids so the same
          real-data logic (see the inline script at the bottom of this page) can
          populate both; this used to be permanently hardcoded demo numbers. -->
-    <div class="grid grid-cols-1 gap-3">
-      <div class="tactile-card p-4 space-y-1.5 bg-white">
-        <div class="flex items-center justify-between">
-          <span class="text-[10px] font-extrabold uppercase text-[#788673]">Registered Pets</span>
-          <span class="w-2 h-2 rounded-full bg-[#4caf50]"></span>
-        </div>
-        <h3 class="text-xl font-black text-[#182811]" id="overviewPetCount">0 Active</h3>
-        <p class="text-xs text-[#788673]" id="overviewPetNames">No pets registered</p>
-        <p class="text-[10px] font-bold text-emerald-700" id="overviewPetStatus">● No pets</p>
+    <div class="grid grid-cols-2 gap-2">
+      <div class="tactile-card p-3 bg-white hidden" aria-hidden="true">
+        <h2 class="text-xs font-semibold text-[#788673]">Pets</h2>
+        <h3 class="text-base font-extrabold text-[#182811] tabular-nums" id="overviewPetCount">0 Active</h3>
+        <p class="hidden" id="overviewPetNames">No pets registered</p>
+        <p class="hidden" id="overviewPetStatus">No pets</p>
       </div>
-
-      <div class="tactile-card p-4 space-y-1.5 bg-white">
-        <div class="flex items-center justify-between">
-          <span class="text-[10px] font-extrabold uppercase text-[#788673]">Evaluated Scans</span>
-          <i class="fa-solid fa-barcode text-slate-400 text-xs"></i>
-        </div>
-        <h3 class="text-xl font-black text-[#182811]" id="overviewScanCount">0 Batches</h3>
-        <p class="text-xs text-[#788673]" id="overviewScanBreakdown">No scans yet</p>
+      <div class="tactile-card p-3 bg-white">
+        <h2 class="text-xs font-semibold text-[#788673]"><span>Evaluated scans</span></h2>
+        <h3 class="text-base font-extrabold text-[#182811] tabular-nums" id="overviewScanCount">0 Batches</h3>
+        <p class="hidden" id="overviewScanBreakdown">No scans yet</p>
       </div>
-
-      <div class="tactile-card p-4 space-y-1.5 bg-white">
-        <div class="flex items-center justify-between">
-          <span class="text-[10px] font-extrabold uppercase text-[#b45309]">Caution Flags</span>
-          <i class="fa-solid fa-triangle-exclamation text-amber-500 text-xs"></i>
-        </div>
-        <h3 class="text-xl font-black text-[#b45309]" id="overviewCautionCount">0 Flags</h3>
-        <p class="text-xs text-[#788673]" id="overviewCautionDetail">No caution flags</p>
+      <div class="tactile-card p-3 bg-white">
+        <h2 class="text-xs font-semibold text-[#788673]">Flagged</h2>
+        <h3 class="text-base font-extrabold text-[#b45309] tabular-nums" id="overviewCautionCount">0 Flags</h3>
+        <p class="hidden" id="overviewCautionDetail">No caution flags</p>
       </div>
     </div>
 
@@ -119,8 +105,8 @@
          missing entirely on mobile). -->
     <div class="space-y-2.5">
       <div class="flex items-center justify-between">
-        <h3 class="text-xs font-black text-[#182811]">Household companions</h3>
-        <a href="mobile-pets.html" class="text-[11px] font-bold text-[#45671d]">View all →</a>
+        <h2 class="text-base font-bold text-[#182811]">Your pets</h2>
+        <a href="mobile-pets.html" class="text-sm font-semibold text-[#45671d]">View all</a>
       </div>
       <div class="space-y-2" id="overviewPetCardsGrid">
         <div class="tactile-card p-4 bg-white text-center text-xs text-[#788673]">
@@ -131,21 +117,11 @@
       </div>
     </div>
 
-    <!-- Instant OCR Camera Banner -->
-    <div class="tactile-card p-4 bg-gradient-to-r from-emerald-50/60 to-white border border-emerald-200 space-y-2">
-      <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold uppercase">Instant OCR</span>
-      <h3 class="text-sm font-black text-[#182811]">Scan Packaging Label</h3>
-      <p class="text-xs text-[#586754]">Cross-reference printed ingredients against the veterinary toxicity database.</p>
-      <a href="mobile-results.html" class="inline-block mt-1 px-4 py-2 bg-[#45671d] text-white rounded-xl text-xs font-bold shadow-xs">
-        Launch Viewfinder →
-      </a>
-    </div>
-
     <!-- Recent Inspections List -->
     <div class="tactile-card p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-xs font-black text-[#182811]">Recent Inspections</h3>
-        <a href="mobile-history.html" class="text-[11px] font-bold text-[#45671d]">See all →</a>
+        <h3 class="text-base font-bold text-[#182811]">Recent scans</h3>
+        <a href="mobile-history.html" class="text-sm font-semibold text-[#45671d]">View all</a>
       </div>
       <div class="space-y-2" id="overviewRecentScans">
         <div class="text-center text-xs text-[#788673] py-3">
@@ -154,27 +130,28 @@
         </div>
       </div>
     </div>
+      <p class="text-xs text-[#788673] flex items-center gap-1.5 px-1"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> Vet approved. Not a replacement for regular vet check-ups.</p>
   </main>
 
   <!-- Floating Center Elevated Dock (Option 03/06) -->
-  <nav class="mobile-bottom-nav">
-    <a href="mobile-index.html" class="mobile-nav-item active">
+  <nav class="mobile-bottom-nav" aria-label="Main">
+    <a href="mobile-index.html" class="mobile-nav-item active" aria-current="page">
       <i class="fa-solid fa-shapes"></i>
-      <span>Overview</span>
+      <span>Home</span>
     </a>
     <a href="mobile-wiki.html" class="mobile-nav-item">
       <i class="fa-solid fa-book-medical"></i>
       <span>Wiki</span>
     </a>
-    <a href="mobile-results.html" class="scan-fab-container">
+    <a href="mobile-results.html" class="scan-fab-container" aria-label="Scan and check food">
       <div class="scan-fab-bubble">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
       </div>
       <span class="scan-fab-label">Scan</span>
     </a>
     <a href="mobile-history.html" class="mobile-nav-item">
       <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Logs</span>
+      <span>History</span>
     </a>
     <a href="mobile-pets.html" class="mobile-nav-item">
       <i class="fa-solid fa-paw"></i>
@@ -184,6 +161,7 @@
 
   <script src="app.js"></script>
   <script src="notifications.js"></script>
+  <script src="a11y-fixes.js"></script>
   <script>
     // ===== Dynamic Overview Initialization -- same real-data logic as desktop's
     //       index.html (previously this page just hardcoded demo numbers/scans/pets
@@ -225,8 +203,8 @@
         }
         if (petStatusEl) {
           if (pets.length === 0) petStatusEl.textContent = '● No pets';
-          else if (pets.length === 1) petStatusEl.textContent = '● Guarded';
-          else petStatusEl.textContent = `● All ${pets.length} Guarded`;
+          else if (pets.length === 1) petStatusEl.textContent = '● All good';
+          else petStatusEl.textContent = `● All ${pets.length} pets set up`;
         }
         if (petGrid) {
           if (pets.length === 0) {

@@ -47,11 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // "Under Review", since a device with no connection has no way to know better) if it can't.
   function renderReportRows(reports) {
     if (!recentReportsList) return;
-    if (reportsCountBadge) reportsCountBadge.textContent = `${reports.length} Logged`;
+    if (reportsCountBadge) reportsCountBadge.textContent = `${reports.length} sent`;
     if (reports.length === 0) {
       recentReportsList.innerHTML = `
         <div class="py-6 text-center text-[#788673] text-xs">
-          <p>No active disputes or bug reports filed yet.</p>
+          <p>You haven't sent any reports yet.</p>
         </div>
       `;
       return;

@@ -14,20 +14,17 @@
   <!-- Mobile Top Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-[#ebdcd0] flex items-center justify-between">
     <div class="flex items-center gap-2.5">
-      <a href="mobile-index.html" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs text-[#182811] cursor-pointer">
-        <i class="fa-solid fa-arrow-left"></i>
+      <a href="mobile-index.html" aria-label="Back to home" class="w-9 h-9 rounded-full bg-white border border-[#e6ddd2] flex items-center justify-center text-sm text-[#182811] cursor-pointer">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       </a>
-      <div>
-        <h1 class="text-sm font-black text-[#182811] leading-none">Alert Center</h1>
-        <span class="text-[9.5px] font-extrabold text-[#45671d]">LIVE DISPATCH ACTIVE</span>
-      </div>
+      <h1 class="text-base font-extrabold text-[#182811] leading-none">Notifications</h1>
     </div>
     
     <div class="flex items-center gap-1.5">
-      <button type="button" id="centerMarkAllReadBtn" class="px-2.5 py-1 bg-[#fbf9f6] border border-[#ebdcd0] text-[#182811] rounded-lg text-[10px] font-bold">
-        Read All
+      <button type="button" id="centerMarkAllReadBtn" class="px-3 py-2 bg-white border border-[#e6ddd2] text-[#182811] rounded-lg text-sm font-semibold">
+        Mark read
       </button>
-      <button type="button" id="centerClearAllBtn" class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-600 rounded-lg text-[10px] font-bold">
+      <button type="button" id="centerClearAllBtn" class="px-3 py-2 bg-white border border-[#e6ddd2] text-red-700 rounded-lg text-sm font-semibold">
         Clear
       </button>
     </div>
@@ -37,56 +34,54 @@
   <main class="p-4 space-y-3.5">
 
     <!-- Filter Pills (Scrollable horizontally) -->
-    <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="notifFilterButtonGroup">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="notifFilterButtonGroup" role="group" aria-label="Filter notifications">
       <button type="button" class="notif-page-filter-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[#45671d] text-white shrink-0 shadow-xs" data-filter="all">
-        All (<span id="countAllNotifs">4</span>)
+        All (<span id="countAllNotifs">0</span>)
       </button>
       <button type="button" class="notif-page-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="unread">
-        Unread (<span id="countUnreadNotifs">2</span>)
+        Unread (<span id="countUnreadNotifs">0</span>)
       </button>
       <button type="button" class="notif-page-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="hazard">
-        Hazards
+        Warnings
       </button>
       <button type="button" class="notif-page-filter-btn px-3 py-1.5 rounded-full text-[11px] font-bold text-[#788673] bg-white border border-[#ebdcd0] shrink-0" data-filter="system">
-        System
+        Account
       </button>
     </div>
 
     <!-- Dynamic Notification Cards (Rendered by notifications.js) -->
-    <div id="fullNotificationList" class="space-y-2.5">
+    <div id="fullNotificationList" data-paginate="8" data-paginate-label="notifications" class="space-y-2.5">
       <!-- Injected by notifications.js -->
     </div>
 
     <!-- Empty State Fallback -->
     <div id="notifEmptyState" class="hidden py-12 text-center text-[#788673] space-y-2 bg-white rounded-2xl border border-[#ebdcd0] p-6">
-      <div class="w-12 h-12 rounded-xl bg-[#fbf9f6] border border-[#ebdcd0] flex items-center justify-center mx-auto text-[#788673] text-xl">
-        <i class="fa-regular fa-bell-slash"></i>
-      </div>
-      <h3 class="font-extrabold text-sm text-[#182811]">No Notifications</h3>
-      <p class="text-[11px] max-w-xs mx-auto">All cleared. New toxic warnings and database sync notices will display here automatically.</p>
+      <i class="fa-regular fa-bell-slash text-xl" aria-hidden="true"></i>
+      <h2 class="font-bold text-base text-[#182811]">You're all caught up</h2>
+      <p class="text-sm max-w-xs mx-auto">New warnings will show up here.</p>
     </div>
 
   </main>
 
   <!-- Mobile Floating Bottom Navigation Bar -->
-  <nav class="mobile-bottom-nav">
+  <nav class="mobile-bottom-nav" aria-label="Main">
     <a href="mobile-index.html" class="mobile-nav-item">
       <i class="fa-solid fa-shapes"></i>
-      <span>Overview</span>
+      <span>Home</span>
     </a>
     <a href="mobile-wiki.html" class="mobile-nav-item">
       <i class="fa-solid fa-book-medical"></i>
       <span>Wiki</span>
     </a>
-    <a href="mobile-results.html" class="scan-fab-container">
+    <a href="mobile-results.html" class="scan-fab-container" aria-label="Scan and check food">
       <div class="scan-fab-bubble">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-camera" aria-hidden="true"></i>
       </div>
       <span class="scan-fab-label">Scan</span>
     </a>
     <a href="mobile-history.html" class="mobile-nav-item">
       <i class="fa-solid fa-clock-rotate-left"></i>
-      <span>Logs</span>
+      <span>History</span>
     </a>
     <a href="mobile-pets.html" class="mobile-nav-item">
       <i class="fa-solid fa-paw"></i>
@@ -96,5 +91,6 @@
 
   <script src="app.js"></script>
   <script src="notifications.js"></script>
+  <script src="pagination.js"></script>
 </body>
 </html>
