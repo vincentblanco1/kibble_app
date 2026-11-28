@@ -8,7 +8,7 @@
  *   [ 2 Toxic ] [ 1 Caution ] [ 17 Safe ]      <- jump shortcuts
  *   Needs attention (3)                        <- always open, full cards
  *   Not rated (1)                              <- open, slim rows
- *   Safe ingredients (17)  [Show]              <- collapsed, slim rows
+ *   Safe ingredients (17)                      <- always open, slim rows
  *
  * Clicking a card still opens the existing detail drawer (results.js listens on
  * the list itself). Printing shows every group expanded.
@@ -16,7 +16,10 @@
 (function () {
   'use strict';
 
-  var COLLAPSE_SAFE_OVER = 3; // 3 or fewer safe ingredients are simply shown
+  // Safe ingredients are always shown in full, never behind a Show button, so a
+  // pet owner sees the whole label at a glance. (Infinity = never collapse; the
+  // toggle code below is kept so this can be turned back on by setting a number.)
+  var COLLAPSE_SAFE_OVER = Infinity;
 
   function levelOf(card) {
     var c = card.className;
@@ -98,7 +101,7 @@
       frag.appendChild(uw);
     }
 
-    // 4. Safe ingredients (collapsed when there are many)
+    // 4. Safe ingredients (always open -- see COLLAPSE_SAFE_OVER)
     if (safe.length) {
       var collapsible = safe.length > COLLAPSE_SAFE_OVER;
       var wrapId = list.id + '-safe';
